@@ -1,0 +1,2930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Read Between the Waves: A Guide to Literary Analysis</title>
+<meta name="description" content="A guide to literary analysis using the Arlong Park arc of One Piece, with a clear definition, key elements, a Literary Piece Example, and a practice quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean-deep: #0d2b45;
+    --ocean-mid: #1f5673;
+    --straw-red: #b3202a;
+    --sunlit: #f0b429;
+    --parchment: #f7ecd6;
+    --card: #fbf4e4;
+    --ink: #1c1a17;
+    --focus: #f0b429;
+    --good: #2d6a4f;
+    --radius: 6px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --parchment: #13243a;
+      --card: #1b3050;
+      --ink: #f3ead8;
+      --ocean-deep: #f7ecd6;
+      --ocean-mid: #9cc7dc;
+      --straw-red: #f07a7f;
+      --sunlit: #f0b429;
+      --focus: #f0b429;
+      --good: #8fd4ad;
+    }
+    .btn { background: var(--sunlit); border-color: var(--sunlit); color: #13243a; }
+    .btn:hover { background: var(--parchment); color: var(--ink); }
+    .btn-ghost:hover { color: var(--parchment); }
+    .wave-band path:first-child { fill: #9cc7dc; }
+    .wave-band path:last-child { fill: #0d2b45; }
+    .bubble { color: #13243a; }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--ink);
+    background-color: var(--parchment);
+    background-image: radial-gradient(color-mix(in srgb, var(--ocean-deep) 7%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  h1, h2, h3, .brand, .nav-links a {
+    font-family: "Alfa Slab One", Georgia, serif;
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--ocean-deep);
+  }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0 0 0.5rem; }
+  h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.2rem; margin: 1.25rem 0 0.4rem; }
+  p { max-width: 68ch; margin: 0 0 1rem; }
+  a { color: var(--straw-red); }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .skip-link {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--ocean-deep); color: var(--parchment);
+    padding: 0.6rem 1rem; z-index: 100;
+  }
+  .skip-link:focus { left: 1rem; top: 1rem; }
+
+  /* Header: Log Pose navigation */
+  header.site-header {
+    background: var(--ocean-deep);
+    color: var(--parchment);
+    position: sticky; top: 0; z-index: 50;
+    border-bottom: 4px solid var(--straw-red);
+  }
+  .header-inner {
+    max-width: 1100px; margin: 0 auto; padding: 0.9rem 1.25rem;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+  }
+  .brand { color: var(--sunlit); font-size: 1.15rem; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+  .log-pose {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 3px solid var(--sunlit); position: relative; flex-shrink: 0;
+  }
+  .log-pose::after {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 3px; height: 9px; background: var(--straw-red);
+    transform: translate(-50%, -100%);
+    transform-origin: 50% 100%;
+  }
+  .nav-links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0; padding: 0; }
+  .nav-links a {
+    color: var(--parchment); font-family: "Source Serif 4", Georgia, serif; font-weight: 600;
+    font-size: 0.95rem; text-decoration: none; padding: 0.25rem 0.1rem;
+    border-bottom: 2px solid transparent;
+  }
+  .nav-links a:hover { border-bottom-color: var(--sunlit); }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+  section {
+    padding: 3.5rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--ocean-deep) 18%, transparent);
+  }
+  .section-tag {
+    display: inline-block; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em;
+    color: var(--ocean-deep); background: var(--sunlit);
+    padding: 0.15rem 0.6rem; border-radius: 3px; margin-bottom: 0.6rem;
+  }
+
+  /* Hero: wanted poster */
+  .hero { padding: 3rem 0 3.5rem; }
+  .poster {
+    background: color-mix(in srgb, var(--parchment) 88%, #fff);
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    box-shadow: 8px 8px 0 var(--ocean-deep);
+    display: grid; gap: 1.5rem;
+  }
+  @media (min-width: 760px) { .poster { grid-template-columns: 1.6fr 1fr; align-items: center; } }
+  .poster .lede { font-size: 1.2rem; }
+  .poster-side { border-left: 3px solid var(--straw-red); padding-left: 1.25rem; margin: 0; }
+  .poster-side dt { font-family: "Alfa Slab One", Georgia, serif; color: var(--straw-red); font-size: 0.95rem; }
+  .poster-side dd { margin: 0 0 0.9rem; }
+  .wave-band { display: block; width: 100%; height: 56px; margin-top: 2rem; }
+
+  .btn, .btn-ghost {
+    display: inline-block; font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 1rem;
+    padding: 0.7rem 1.3rem; border-radius: var(--radius); text-decoration: none; cursor: pointer;
+  }
+  .btn { background: var(--straw-red); color: #fff; border: 2px solid var(--ink); }
+  .btn:hover { background: var(--ink); }
+  .btn-ghost {
+    background: transparent; color: var(--ocean-deep);
+    border: 2px solid var(--ocean-deep); font: inherit;
+    padding: 0.65rem 1.2rem;
+  }
+  .btn-ghost:hover { background: var(--ocean-deep); color: var(--parchment); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 1rem; }
+
+  /* Definition section */
+  .two-col { display: grid; gap: 2rem; align-items: start; }
+  @media (min-width: 760px) { .two-col { grid-template-columns: 1fr 1fr; } }
+
+  .speaker { margin: 0; text-align: center; }
+  .speaker img {
+    width: min(260px, 80%); height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: top;
+    border: 3px solid var(--ink); border-radius: var(--radius); background: var(--card);
+  }
+  .bubble {
+    position: relative; background: #fff; color: #1c1a17;
+    border: 3px solid var(--ink); border-radius: 14px;
+    padding: 0.9rem 1rem; margin: 0 auto 1rem; max-width: 28ch; text-align: left;
+    font-size: 1rem; line-height: 1.5;
+  }
+  .bubble p { margin: 0; max-width: none; color: inherit; }
+  .bubble::after {
+    content: ""; position: absolute; left: 50%; bottom: -16px;
+    border-width: 16px 12px 0; border-style: solid;
+    border-color: var(--ink) transparent transparent;
+    transform: translateX(-50%);
+  }
+  .speaker figcaption { font-weight: 700; margin-top: 0.4rem; color: var(--ocean-deep); }
+
+  .contrast-table {
+    width: 100%; border-collapse: collapse; background: var(--card);
+    border: 2px solid var(--ocean-deep); border-radius: var(--radius); overflow: hidden; font-size: 0.97rem;
+    margin-top: 1rem;
+  }
+  .contrast-table caption { text-align: left; font-weight: 700; padding: 0.6rem 0.8rem; caption-side: top; color: var(--ocean-deep); }
+  .contrast-table th, .contrast-table td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-top: 1px solid color-mix(in srgb, var(--ocean-deep) 18%, transparent); }
+  .contrast-table thead th { background: var(--ocean-deep); color: var(--parchment); }
+  .contrast-table tbody th { background: var(--card); color: var(--ocean-deep); }
+  .table-wrap { overflow-x: auto; }
+
+  .wanted {
+    background: var(--card); border: 3px solid var(--ink);
+    border-radius: var(--radius); padding: 1.25rem; margin: 1.5rem 0;
+    box-shadow: 5px 5px 0 var(--straw-red);
+  }
+  .wanted h3 { margin-top: 0; }
+  .wanted p:last-child { margin-bottom: 0; }
+
+  /* Elements */
+  .element-grid { display: grid; gap: 1.5rem; }
+  @media (min-width: 860px) { .element-grid { grid-template-columns: 1fr 1fr; } }
+  .element-card {
+    background: var(--card); border: 2px solid var(--ocean-deep);
+    border-radius: var(--radius); padding: 1.25rem;
+    display: grid; gap: 0.75rem;
+  }
+  
+  .element-card h3 { margin: 0; font-size: 1.25rem; }
+  .crew { margin: 0; flex-shrink: 0; text-align: center; }
+  .crew img {
+    width: 96px; height: 96px; object-fit: cover; object-position: top;
+    border-radius: 50%; border: 3px solid var(--straw-red); background: var(--parchment);
+  }
+  .crew figcaption { font-size: 0.85rem; font-weight: 700; color: var(--ocean-deep); margin-top: 0.25rem; max-width: 12ch; }
+  .element-card .label { font-weight: 700; color: var(--straw-red); }
+  .element-card p { max-width: none; margin: 0; }
+  .element-card .application {
+    border-left: 4px solid var(--sunlit); padding-left: 0.8rem;
+    background: color-mix(in srgb, var(--sunlit) 10%, transparent); padding-top: 0.3rem; padding-bottom: 0.3rem;
+  }
+
+  /* Literary Piece Example */
+  .example-meta { font-style: italic; color: var(--ocean-mid); margin-bottom: 1.5rem; }
+  .step {
+    background: var(--card); border-left: 6px solid var(--ocean-mid);
+    border-radius: 0 var(--radius) var(--radius) 0; padding: 1rem 1.25rem; margin: 1.25rem 0;
+  }
+  .step h3 { margin-top: 0; }
+  .step ol, .step ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+  .step li { margin-bottom: 0.4rem; }
+  .model {
+    background: var(--ocean-deep); color: var(--parchment);
+    border-radius: var(--radius); padding: 1.25rem 1.4rem; margin-top: 1rem;
+  }
+  .model p { max-width: none; color: var(--parchment); }
+  .model .part-label { font-weight: 700; color: var(--sunlit); }
+
+  /* Quiz */
+  .quiz-set-label { font-weight: 700; color: var(--ocean-mid); margin-bottom: 0.5rem; }
+  .quiz-card {
+    background: var(--card); border: 2px solid var(--ink);
+    border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1.25rem;
+  }
+  .quiz-card fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .quiz-card legend { font-weight: 700; margin-bottom: 0.6rem; padding: 0; font-size: 1.05rem; }
+  .choice {
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    padding: 0.45rem 0.5rem; border-radius: 4px; cursor: pointer;
+  }
+  .choice:hover { background: color-mix(in srgb, var(--ocean-mid) 12%, transparent); }
+  .choice input { margin-top: 0.35rem; accent-color: var(--straw-red); }
+  .feedback { min-height: 1.5em; margin: 0.6rem 0 0; font-weight: 600; }
+  .feedback.correct { color: var(--good); }
+  .feedback.incorrect { color: var(--straw-red); }
+  .score-line { font-weight: 700; font-size: 1.1rem; margin: 0; }
+
+  /* Checklist */
+  .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+  .checklist label {
+    display: flex; gap: 0.7rem; align-items: flex-start;
+    padding: 0.7rem 0.9rem; background: var(--card);
+    border: 1px solid color-mix(in srgb, var(--ocean-deep) 25%, transparent);
+    border-radius: var(--radius); cursor: pointer;
+  }
+  .checklist input { margin-top: 0.4rem; width: 1.1rem; height: 1.1rem; accent-color: var(--straw-red); }
+  .checklist input:checked + span { text-decoration: line-through; opacity: 0.7; }
+  .progress-wrap { margin-bottom: 1rem; }
+  .progress-label { font-weight: 700; margin-bottom: 0.35rem; }
+  progress { width: 100%; height: 16px; accent-color: var(--straw-red); }
+
+  /* Key Elements dropdowns */
+  details.element-card { display: block; padding: 0; }
+  details.element-card summary {
+    cursor: pointer; list-style: none; display: flex; align-items: center; gap: 1rem;
+    padding: 0.9rem 1.25rem; position: relative;
+  }
+  details.element-card summary::-webkit-details-marker { display: none; }
+  details.element-card summary::after {
+    content: "+"; margin-left: auto; font-family: "Alfa Slab One", Georgia, serif;
+    color: var(--straw-red); font-size: 1.5rem;
+  }
+  details.element-card[open] summary::after { content: "\2212"; }
+  details.element-card summary:focus-visible { outline-offset: -3px; }
+  details.element-card .element-body {
+    display: grid; gap: 0.75rem; padding: 0 1.25rem 1.25rem;
+    border-top: 1px solid color-mix(in srgb, var(--ocean-deep) 20%, transparent);
+    padding-top: 1rem;
+  }
+  details.element-card .crew { margin: 0; }
+  details.element-card .crew img { width: 72px; height: 72px; }
+  details.element-card .crew figcaption { font-size: 0.8rem; }
+
+  /* Learning activities (Exam 2) */
+  .activity {
+    background: var(--card); border: 2px solid var(--ink);
+    border-radius: var(--radius); padding: clamp(1.1rem, 3vw, 1.6rem); margin-bottom: 2rem;
+  }
+  .activity-tag {
+    display: inline-block; font-size: 0.9rem; font-weight: 700; color: var(--ocean-deep);
+    background: var(--sunlit); padding: 0.15rem 0.6rem; border-radius: 3px; margin-bottom: 0.5rem;
+  }
+  .goal { font-style: italic; color: var(--ocean-mid); margin-bottom: 1rem; }
+  .match-row {
+    display: grid; gap: 0.5rem 1rem; align-items: center;
+    padding: 0.8rem 0; border-top: 1px solid color-mix(in srgb, var(--ocean-deep) 15%, transparent);
+  }
+  @media (min-width: 760px) { .match-row { grid-template-columns: 1fr 14rem; } }
+  .match-row label { font-weight: 600; }
+  select, textarea {
+    font: inherit; color: var(--ink); background: var(--parchment);
+    border: 2px solid var(--ocean-deep); border-radius: var(--radius);
+    padding: 0.5rem 0.6rem; width: 100%;
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  select:focus, textarea:focus { outline: 3px solid var(--focus); outline-offset: 1px; }
+  .field-label { display: block; font-weight: 700; margin-bottom: 0.3rem; }
+  .passage {
+    background: color-mix(in srgb, var(--sunlit) 12%, var(--parchment));
+    border-left: 5px solid var(--ocean-mid);
+    padding: 1rem 1.2rem; margin: 0 0 1.2rem;
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .passage p { margin: 0; max-width: none; }
+  .sort-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+  .sort-list li {
+    display: grid; gap: 0.5rem; background: var(--parchment);
+    border: 1px solid color-mix(in srgb, var(--ocean-deep) 25%, transparent);
+    border-radius: var(--radius); padding: 0.8rem;
+  }
+  @media (min-width: 760px) { .sort-list li { grid-template-columns: 1fr 12rem; align-items: center; } }
+  .sort-list p { margin: 0; max-width: none; }
+  .builder { display: grid; gap: 0.75rem; margin-bottom: 1rem; }
+  @media (min-width: 760px) { .builder { grid-template-columns: 1fr 1fr; } }
+  .builder label { font-weight: 600; display: block; margin-bottom: 0.3rem; }
+  .thesis-output {
+    background: var(--ocean-deep); color: var(--parchment);
+    padding: 1rem 1.2rem; border-radius: var(--radius); min-height: 4.5rem; margin: 0.5rem 0;
+  }
+  .thesis-output p { margin: 0; max-width: none; color: var(--parchment); }
+  .prompt-card {
+    background: var(--parchment);
+    border: 1px solid color-mix(in srgb, var(--ocean-deep) 25%, transparent);
+    border-radius: var(--radius); padding: 1rem 1.1rem; margin-bottom: 1rem;
+  }
+  .prompt-card p { max-width: none; }
+  .peer-check { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.4rem; }
+  .peer-check label { display: flex; gap: 0.6rem; align-items: flex-start; cursor: pointer; }
+  .peer-check input { margin-top: 0.4rem; width: 1.05rem; height: 1.05rem; accent-color: var(--straw-red); }
+  .feedback { min-height: 1.5em; margin: 0.5rem 0 0; font-weight: 600; }
+  .feedback.correct { color: var(--good); }
+  .feedback.incorrect { color: var(--straw-red); }
+  .score-line { font-weight: 700; font-size: 1.05rem; margin: 0.5rem 0 0; }
+  .score-line + .feedback { margin-top: 0.25rem; }
+
+  /* Assessments (Exam 3) */
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0; }
+  .tabs button {
+    font: inherit; font-weight: 700; cursor: pointer;
+    background: var(--card); color: var(--ocean-deep);
+    border: 2px solid var(--ocean-deep); border-radius: var(--radius); padding: 0.5rem 0.9rem;
+  }
+  .tabs button[aria-selected="true"] { background: var(--ocean-deep); color: var(--parchment); }
+  .tab-panel[hidden] { display: none; }
+  .tool-card {
+    background: var(--card); border: 3px solid var(--ink); border-radius: var(--radius);
+    padding: clamp(1rem, 3vw, 1.6rem); margin-bottom: 1.5rem; box-shadow: 5px 5px 0 var(--ocean-deep);
+  }
+  .tool-card .goal { font-style: italic; color: var(--ocean-mid); margin-bottom: 1rem; }
+  .bounty-q {
+    background: var(--parchment); border: 2px solid var(--ink); border-radius: var(--radius);
+    padding: 1rem 1.1rem; margin-bottom: 1rem;
+  }
+  .bounty-q fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .bounty-q legend { font-weight: 700; margin-bottom: 0.5rem; padding: 0; }
+  .bounty-q .instant { min-height: 1.4em; margin: 0.5rem 0 0; font-weight: 600; }
+  .bounty-q .instant.correct { color: var(--good); }
+  .bounty-q .instant.incorrect { color: var(--straw-red); }
+  .rank-banner {
+    background: var(--ocean-deep); color: var(--parchment); border-radius: var(--radius);
+    padding: 1rem 1.2rem; margin-top: 1rem;
+  }
+  .rank-banner h3 { color: var(--sunlit); margin: 0 0 0.3rem; }
+  .rank-banner p { color: var(--parchment); max-width: none; margin: 0; }
+  .sample { background: color-mix(in srgb, var(--sunlit) 12%, var(--parchment)); border-left: 5px solid var(--ocean-mid); padding: 1rem 1.2rem; margin: 0 0 1.2rem; border-radius: 0 var(--radius) var(--radius) 0; }
+  .sample p { margin: 0; max-width: none; }
+  .rubric-row {
+    display: grid; gap: 0.5rem 1rem; align-items: center;
+    padding: 0.7rem 0; border-top: 1px solid color-mix(in srgb, var(--ocean-deep) 15%, transparent);
+  }
+  @media (min-width: 760px) { .rubric-row { grid-template-columns: 1fr 14rem; } }
+  .result-item { padding: 0.6rem 0; border-top: 1px solid color-mix(in srgb, var(--parchment) 25%, transparent); }
+  .result-item:first-of-type { border-top: 0; }
+  .result-box {
+    background: var(--ocean-deep); color: var(--parchment); padding: 1.1rem 1.25rem;
+    border-radius: var(--radius); margin-top: 1rem;
+  }
+  .result-box h3 { color: var(--sunlit); margin-top: 0; }
+  .result-box p { max-width: none; color: var(--parchment); }
+  .ok-text { color: #b9e6c9; }
+  .bad-text { color: #ffb3b6; }
+  .meter-row { margin-bottom: 1rem; }
+  .meter-label { display: flex; justify-content: space-between; gap: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .report-output { margin-top: 1rem; }
+  .report-output h3 { margin-top: 1.5rem; }
+  .report-output h4 { margin: 0.8rem 0 0.3rem; color: var(--ocean-mid); }
+  .report-output ul { padding-left: 1.25rem; margin: 0 0 0.5rem; }
+  .report-output li { margin-bottom: 0.4rem; }
+  .report-output p { max-width: none; }
+  .report-output .written { white-space: pre-wrap; background: var(--parchment); border-left: 4px solid var(--ocean-mid); padding: 0.8rem 1rem; border-radius: 0 var(--radius) var(--radius) 0; margin: 0.4rem 0 1rem; }
+  @media print {
+    header.site-header, footer, .skip-link, .hero, main > section:not(#assessments), .tabs, .btn-row { display: none !important; }
+    #assessments .tab-panel:not(#tool-report) { display: none !important; }
+    #tool-report { display: block !important; }
+    body { background: #fff; color: #000; }
+    section { border: 0; padding: 0; }
+  }
+
+  /* Final Test: test and feedback */
+  .exam-q { background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); padding: 1.1rem 1.25rem; margin-bottom: 1.1rem; }
+  .exam-q fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .exam-q legend { font-weight: 700; margin-bottom: 0.5rem; padding: 0; }
+  .exam-q .instant { min-height: 1.4em; margin: 0.5rem 0 0; font-weight: 600; }
+  .exam-q .instant.correct { color: var(--good); }
+  .exam-q .instant.incorrect { color: var(--straw-red); }
+  .band { font-family: "Alfa Slab One", Georgia, serif; color: var(--sunlit); font-size: 1.3rem; margin: 0 0 0.3rem; }
+  .result-box .band { color: var(--sunlit); }
+  .fb-form { background: var(--card); border: 2px solid var(--ocean-deep); border-radius: var(--radius); padding: 1.1rem 1.25rem; margin-top: 1.5rem; }
+  .fb-form fieldset { border: 0; padding: 0; margin: 0 0 0.9rem; }
+  .stars { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .stars label { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.35rem 0.6rem; border: 2px solid var(--ocean-deep); border-radius: var(--radius); cursor: pointer; font-weight: 700; }
+  .locked-note { font-style: italic; color: var(--ocean-mid); }
+
+
+  /* Games hub */
+  .game-stage { max-width: 800px; margin: 1.25rem auto 0; }
+  .hud { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; font-family: "Alfa Slab One", Georgia, serif; color: var(--ocean-deep); margin-bottom: 0.75rem; }
+  .hud span { background: var(--card); border: 2px solid var(--ocean-deep); border-radius: var(--radius); padding: 0.25rem 0.7rem; }
+  .game-note { min-height: 3rem; font-weight: 600; margin-top: 0.75rem; }
+  .sr-status { position: absolute; left: -9999px; }
+  #run-canvas, #bomb-canvas { width: 100%; height: auto; display: block; border: 4px solid var(--ink); border-radius: 10px; box-shadow: 8px 8px 0 var(--ocean-deep); touch-action: manipulation; cursor: pointer; }
+  #run-canvas { background: #9fd8ec; }
+  #bomb-canvas { background: #5b3a1e; }
+  .dpad { display: grid; grid-template-columns: repeat(3, 4.5rem); gap: 0.4rem; justify-content: center; margin-top: 1rem; }
+  .dpad button { padding: 0.5rem 0; font-size: 0.95rem; }
+  .sea-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; max-width: 520px; margin: 0 auto; }
+  .sea-cell { aspect-ratio: 1 / 1; font: inherit; font-weight: 700; border: 3px solid var(--ocean-deep); border-radius: var(--radius); background: linear-gradient(160deg, #3c86a8, #1f5673); color: #fff; cursor: pointer; }
+  .sea-cell:disabled { cursor: default; }
+  .sea-cell.hit { background: var(--good); border-color: var(--good); }
+  .sea-cell.miss { background: #6b6b6b; border-color: #6b6b6b; }
+  .devil-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
+  .devil-card { min-height: 92px; padding: 0.5rem; font: inherit; font-size: 0.92rem; text-align: center; border: 3px solid var(--ink); border-radius: var(--radius); background: var(--card); color: var(--ink); cursor: pointer; }
+  .devil-card.back { background: repeating-linear-gradient(45deg, var(--ocean-mid), var(--ocean-mid) 8px, var(--ocean-deep) 8px, var(--ocean-deep) 16px); color: #fff; font-family: "Alfa Slab One", Georgia, serif; }
+  .devil-card.matched { background: color-mix(in srgb, var(--good) 35%, var(--card)); border-color: var(--good); cursor: default; }
+  @media (max-width: 600px) { .devil-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .question-report { border-left: 4px solid var(--ocean-mid); padding: 0.4rem 0 0.4rem 0.9rem; margin: 0.8rem 0; }
+  .question-report h4 { margin: 0 0 0.3rem; color: var(--ocean-deep); }
+  .question-report p { margin: 0 0 0.3rem; max-width: none; }
+  /* Footer */
+  footer { background: var(--ocean-deep); color: var(--parchment); margin-top: 2rem; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem; font-size: 0.95rem; }
+  footer p { margin: 0 0 0.6rem; max-width: none; color: var(--parchment); }
+  footer ul { list-style: none; padding: 0; margin: 0 0 0.75rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .poster { animation: sail-in 0.7s ease-out both; }
+    @keyframes sail-in {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
+  @media (max-width: 560px) {
+    .header-inner { justify-content: center; text-align: center; }
+    .brand { justify-content: center; }
+    .nav-links { justify-content: center; }
+    .poster { box-shadow: 4px 4px 0 var(--ocean-deep); }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#home"><span class="log-pose" aria-hidden="true"></span>Read Between the Waves</a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#what">Definition</a></li>
+        <li><a href="#elements">Key Elements</a></li>
+        <li><a href="#example">Literary Piece Example</a></li>
+        <li><a href="#activities">Learning Activities</a></li>
+        <li><a href="#assessments">Assessments</a></li>
+        <li><a href="#final-exam">Final Test</a></li>
+        <li><a href="#checklist">Checklist</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <figure class="crew-banner" style="margin:0 auto; max-width:1100px; text-align:center;"><img src="images/strawhats.png" alt="The Straw Hat Pirates, the crew of Monkey D. Luffy, standing together from One Piece" style="width:100%; max-height:360px; object-fit:contain; display:block; margin:0 auto;" onerror="this.remove()"></figure>
+
+  <!-- Introduction -->
+  <section id="home" class="hero" aria-labelledby="hero-title">
+    <div class="poster">
+      <div>
+        <h1 id="hero-title">Read Between the Waves</h1>
+        <p class="lede">Literary analysis is the practice of making a clear, arguable claim about a text and backing it up with evidence from that text. This guide walks you through the core elements, shows the method on a real literary piece, and lets you test yourself along the way.</p>
+        <p><a class="btn" href="#what">Begin the voyage</a></p>
+      </div>
+      <dl class="poster-side">
+        <dt>Purpose</dt>
+        <dd>To explain how a text creates meaning.</dd>
+        <dt>Method</dt>
+        <dd>Make a claim, support it with evidence, and explain the connection.</dd>
+        <dt>Outcome</dt>
+        <dd>A clear argument that a reader can defend.</dd>
+      </dl>
+    </div>
+    <svg class="wave-band" viewBox="0 0 1200 56" preserveAspectRatio="none" role="img" aria-label="Decorative wave pattern">
+      <path d="M0 28 Q 37.5 0 75 28 T150 28 T225 28 T300 28 T375 28 T450 28 T525 28 T600 28 T675 28 T750 28 T825 28 T900 28 T975 28 T1050 28 T1125 28 T1200 28 V56 H0 Z" fill="#1f5673"/>
+      <path d="M0 40 Q 37.5 16 75 40 T150 40 T225 40 T300 40 T375 40 T450 40 T525 40 T600 40 T675 40 T750 40 T825 40 T900 40 T975 40 T1050 40 T1125 40 T1200 40 V56 H0 Z" fill="#0d2b45"/>
+    </svg>
+  </section>
+
+  <!-- Definition -->
+  
+  <section id="what" aria-labelledby="what-title">
+    <span class="section-tag">Chapter 1</span>
+    <h2 id="what-title">What Is Literary Analysis?</h2>
+    <div class="two-col">
+      <div>
+        <p>Literary analysis is an argument about a literary text. The analyst makes a claim about how the text creates meaning, supports that claim with evidence drawn from the text, and explains how the evidence supports the claim.</p>
+        <p>A plot summary, by contrast, reports what happens in a text. It answers the question “What occurs?” Literary analysis answers the questions “How does the text produce this effect?” and “Why does this matter?”</p>
+      </div>
+      <figure class="speaker">
+        <blockquote class="bubble">
+          <p>Literary analysis is an argument about a text. It goes beyond what happens and explains how the text makes its meaning.</p>
+        </blockquote>
+        <img src="images/robin.png" alt="Nico Robin from One Piece" width="260" height="346" onerror="this.remove()">
+      </figure>
+    </div>
+
+    <div class="table-wrap">
+      <table class="contrast-table">
+        <caption>Plot summary compared with literary analysis</caption>
+        <thead>
+          <tr>
+            <th scope="col">Feature</th>
+            <th scope="col">Plot summary</th>
+            <th scope="col">Literary analysis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Central question</th>
+            <td>What happens in the text?</td>
+            <td>How and why does the text create its effects?</td>
+          </tr>
+          <tr>
+            <th scope="row">Main focus</th>
+            <td>The sequence of events</td>
+            <td>Meaning, technique, and interpretation</td>
+          </tr>
+          <tr>
+            <th scope="row">Use of evidence</th>
+            <td>Describes events without arguing for an interpretation</td>
+            <td>Selects specific details to support a claim</td>
+          </tr>
+          <tr>
+            <th scope="row">Example from the Arlong Park arc</th>
+            <td>Luffy arrives at Cocoyashi Village, defeats Arlong, and frees the villagers.</td>
+            <td>Oda uses Nami’s forced map-making to show that Arlong controls her knowledge and her future, which makes her eventual rebellion a statement about freedom.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="wanted">
+      <h3>Thesis: The Central Claim</h3>
+      <p>A thesis is the main argument of a piece of literary analysis. A strong thesis is arguable, meaning that a reasonable reader could disagree with it, and it identifies the element of the text that supports the argument. For example, “Oda suggests that freedom depends on control over one’s own knowledge” is a thesis, whereas “The Arlong Park arc is about Luffy fighting Arlong” is a plot summary.</p>
+    </div>
+  </section>
+
+  <!-- Key elements -->
+  <section id="elements" aria-labelledby="elements-title">
+    <span class="section-tag">Chapter 2</span>
+    <h2 id="elements-title">Key Elements of Literary Analysis</h2>
+    <p>Each element below is a tool that analysts use to examine a text. For each element, this section explains its significance for learners and shows how it operates in the Arlong Park arc of <em>One Piece</em>.</p>
+
+    <div class="element-grid">
+
+      <details class="element-card" aria-labelledby="el-theme">
+<summary><figure class="crew">
+            <img src="images/luffy.png" alt="Monkey D. Luffy from One Piece" width="96" height="96" onerror="this.remove()">
+            <figcaption>Monkey D. Luffy</figcaption>
+          </figure>
+          <h3 id="el-theme">Theme</h3></summary>
+<div class="element-body">
+        <p><span class="label">Definition.</span> The central idea that a text communicates about life, people, or society, usually expressed as a complete statement.</p>
+        <p><span class="label">Significance for learners.</span> Identifying the theme teaches readers to move beyond the events of a story and ask what the story means. The theme provides the foundation for nearly every thesis.</p>
+        <p class="application"><span class="label">In <em>One Piece</em>.</span> Luffy’s pursuit of freedom and his dream of becoming the Pirate King express a theme that persists throughout the series: a person’s dream can give direction to every hardship.</p>
+      </div>
+</details>
+
+      <details class="element-card" aria-labelledby="el-character">
+<summary><figure class="crew">
+            <img src="images/zoro.png" alt="Roronoa Zoro from One Piece" width="96" height="96" onerror="this.remove()">
+            <figcaption>Roronoa Zoro</figcaption>
+          </figure>
+          <h3 id="el-character">Character</h3></summary>
+<div class="element-body">
+        <p><span class="label">Definition.</span> The people, animals, or beings who act within a story. Analysts examine what characters say and do, how they change, and how other characters respond to them.</p>
+        <p><span class="label">Significance for learners.</span> Character analysis helps readers connect a person’s choices to larger ideas. Distinguishing a static character, who remains essentially unchanged, from a dynamic character, who transforms, sharpens an analytical argument.</p>
+        <p class="application"><span class="label">In <em>One Piece</em>.</span> Zoro demonstrates a steady, static commitment to his goal of becoming the world’s greatest swordsman, which provides a useful contrast with characters whose goals change over the course of the story.</p>
+      </div>
+</details>
+
+      <details class="element-card" aria-labelledby="el-setting">
+<summary><figure class="crew">
+            <img src="images/nami.png" alt="Nami from One Piece" width="96" height="96" onerror="this.remove()">
+            <figcaption>Nami</figcaption>
+          </figure>
+          <h3 id="el-setting">Setting</h3></summary>
+<div class="element-body">
+        <p><span class="label">Definition.</span> The time and place of a story, together with its social and emotional atmosphere.</p>
+        <p><span class="label">Significance for learners.</span> Setting determines what characters can do and what conflicts they face. Learners who analyze setting connect a story’s environment to the choices its characters make.</p>
+        <p class="application"><span class="label">In <em>One Piece</em>.</span> Nami, the crew’s navigator, reads the sea and charts its routes. Her work reminds readers that the Grand Line is dangerous, so the setting determines the decisions the crew must make.</p>
+      </div>
+</details>
+
+      <details class="element-card" aria-labelledby="el-plot">
+<summary><figure class="crew">
+            <img src="images/usopp.png" alt="Usopp from One Piece" width="96" height="96" onerror="this.remove()">
+            <figcaption>Usopp</figcaption>
+          </figure>
+          <h3 id="el-plot">Plot Structure</h3></summary>
+<div class="element-body">
+        <p><span class="label">Definition.</span> The arrangement of events, usually described as exposition, rising action, climax, falling action, and resolution.</p>
+        <p><span class="label">Significance for learners.</span> Analyzing structure reveals why a writer arranged events in a particular order. Learners can ask why a climax arrives when it does or why a resolution feels complete, and those answers can support a claim.</p>
+        <p class="application"><span class="label">In <em>One Piece</em>.</span> Usopp, who often tells stories, reminds readers that a narrative’s structure is shaped by the storyteller. The series builds its story through arcs, each with its own rising stakes and resolution.</p>
+      </div>
+</details>
+
+      <details class="element-card" aria-labelledby="el-pov">
+<summary><figure class="crew">
+            <img src="images/robin.png" alt="Nico Robin from One Piece" width="96" height="96" onerror="this.remove()">
+            <figcaption>Nico Robin</figcaption>
+          </figure>
+          <h3 id="el-pov">Point of View</h3></summary>
+<div class="element-body">
+        <p><span class="label">Definition.</span> The perspective from which a story is told. First person uses “I.” Third-person limited follows one character’s thoughts. Third-person omniscient knows the thoughts of all characters.</p>
+        <p><span class="label">Significance for learners.</span> Point of view determines what readers know and what they must infer. Identifying it helps learners recognize the limits of a narrator’s knowledge and evaluate how a perspective shapes the reader’s understanding.</p>
+        <p class="application"><span class="label">In <em>One Piece</em>.</span> Robin, who has spent her life studying history, observes events from a different vantage point than her crewmates. Her perspective helps the reader understand the wider history of the world.</p>
+      </div>
+</details>
+
+      <details class="element-card" aria-labelledby="el-symbol">
+<summary><figure class="crew">
+            <img src="images/shanks.png" alt="Shanks from One Piece" width="96" height="96" onerror="this.remove()">
+            <figcaption>Shanks</figcaption>
+          </figure>
+          <h3 id="el-symbol">Symbolism</h3></summary>
+<div class="element-body">
+        <p><span class="label">Definition.</span> A concrete object, place, or image that represents a larger idea. A symbol gains meaning through repetition and context.</p>
+        <p><span class="label">Significance for learners.</span> Symbols allow writers to express abstract ideas through physical details. Learners who identify symbols connect concrete images to conceptual claims, which is central to interpretation.</p>
+        <p class="application"><span class="label">In <em>One Piece</em>.</span> The straw hat that Shanks gives to Luffy symbolizes a promise and a shared dream. It carries meaning because it is repeated and because its owner’s loyalty to it is tested.</p>
+      </div>
+</details>
+
+      <details class="element-card" aria-labelledby="el-motif">
+<summary><figure class="crew">
+            <img src="images/brook.png" alt="Brook from One Piece" width="96" height="96" onerror="this.remove()">
+            <figcaption>Brook</figcaption>
+          </figure>
+          <h3 id="el-motif">Motif</h3></summary>
+<div class="element-body">
+        <p><span class="label">Definition.</span> A recurring image, phrase, or pattern that develops a theme across a text.</p>
+        <p><span class="label">Significance for learners.</span> Unlike a single symbol, a motif accumulates meaning over time. Tracing a motif shows how a writer builds an idea gradually, which strengthens the evidence that learners can cite.</p>
+        <p class="application"><span class="label">In <em>One Piece</em>.</span> Brook’s laughter, which recurs throughout the series, is a motif. Each appearance reinforces his personality and his cheerful resilience, even in serious moments.</p>
+      </div>
+</details>
+
+      <details class="element-card" aria-labelledby="el-irony">
+<summary><figure class="crew">
+            <img src="images/usopp.png" alt="Usopp from One Piece" width="96" height="96" onerror="this.remove()">
+            <figcaption>Usopp</figcaption>
+          </figure>
+          <h3 id="el-irony">Irony</h3></summary>
+<div class="element-body">
+        <p><span class="label">Definition.</span> A gap between expectation and reality. Verbal irony involves saying one thing and meaning another. Situational irony involves an outcome that contradicts expectation. Dramatic irony occurs when the audience knows something that a character does not.</p>
+        <p><span class="label">Significance for learners.</span> Irony reveals a writer’s attitude and encourages readers to examine the gap between appearance and truth.</p>
+        <p class="application"><span class="label">In <em>One Piece</em>.</span> Usopp frequently boasts of his courage and then runs from danger, which produces comic irony. His later acts of bravery make his earlier boasts ironic in a different way.</p>
+      </div>
+</details>
+
+      <details class="element-card" aria-labelledby="el-tone">
+<summary><figure class="crew">
+            <img src="images/chopper.png" alt="Tony Tony Chopper from One Piece" width="96" height="96" onerror="this.remove()">
+            <figcaption>Tony Tony Chopper</figcaption>
+          </figure>
+          <h3 id="el-tone">Tone and Mood</h3></summary>
+<div class="element-body">
+        <p><span class="label">Definition.</span> Tone is the writer’s attitude toward the subject, such as tender, mocking, or resigned. Mood is the feeling that the text creates in the reader.</p>
+        <p><span class="label">Significance for learners.</span> Tone shapes how a reader interprets a text. Learners who identify tone and mood connect word choice and pacing to emotional effect, which strengthens their analysis.</p>
+        <p class="application"><span class="label">In <em>One Piece</em>.</span> The series often shifts from comic to serious tone within a single scene. Chopper’s sincere and gentle manner can soften a moment of danger, which demonstrates how tone guides the audience’s emotional response.</p>
+      </div>
+</details>
+
+    </div>
+  </section>
+
+  <!-- Literary Piece Example -->
+  <section id="example" aria-labelledby="example-title">
+    <span class="section-tag">Chapter 3</span>
+    <h2 id="example-title">Literary Piece Example: The Arlong Park Arc</h2>
+    <p class="example-meta">Arlong Park arc, <em>One Piece</em>. Luffy and his crew arrive at Cocoyashi Village, where Nami has been forced to serve the fishman pirate Arlong.</p>
+
+    <figure class="crew" style="margin:1.5rem auto; width:fit-content;"><img src="images/arlong.png" alt="Arlong, the fishman pirate who controls Cocoyashi Village" width="260" height="368" style="width:260px; height:auto; border:3px solid var(--straw-red); border-radius:var(--radius); background:var(--card);" onerror="this.remove()"></figure>
+
+    <p>The following example demonstrates how a reader moves from observation to a complete analytical paragraph. Each step describes the action to perform and the criteria for success.</p>
+
+    <div class="step">
+      <h3>Step 1: Find a Question</h3>
+      <p>A strong analysis begins with a question that a text can answer in more than one way. To find one, read the text closely and notice a pattern, a contradiction, or a detail that appears more than once.</p>
+      <ol>
+        <li>Identify a pattern. In the Arlong Park arc, Nami’s maps appear repeatedly, first as a tool of Arlong’s control and later as an expression of her dream.</li>
+        <li>Ask a question that begins with “how” or “why.” A question such as “Why does the arc connect Nami’s map-making to her loss of freedom?” is productive, whereas “What happens in the arc?” is not.</li>
+        <li>Confirm that the question has more than one possible answer. If only one answer is possible, the question does not support an argument.</li>
+      </ol>
+      <p><strong>Question selected:</strong> Why does the arc connect Nami’s map-making to her loss of freedom?</p>
+    </div>
+
+    <div class="step">
+      <h3>Step 2: Gather Evidence</h3>
+      <p>Evidence consists of specific details from the text that relate directly to your question. Choose evidence carefully, because weak or irrelevant details will weaken the entire argument.</p>
+      <ol>
+        <li>Reread the passages that address your question. Mark each moment when Nami’s maps serve Arlong and each moment when the maps represent her own goals.</li>
+        <li>Select two or three details. Strong examples include Arlong’s demand that Nami draw maps for his crew, the fear that keeps the villagers from resisting, and Nami’s lifelong ambition to chart the world.</li>
+        <li>Record each detail with a brief note about its content and its location in the arc, such as the chapter or episode where it appears.</li>
+        <li>Paraphrase longer passages in your own words, and be certain that your paraphrase preserves the meaning of the original.</li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <h3>Step 3: Explain the Connection</h3>
+      <p>The connection links the evidence to your claim. Write the paragraph in the order claim, evidence, and analysis, so that each sentence has a clear purpose.</p>
+      <ul>
+        <li><strong>Claim:</strong> State your interpretation as a complete sentence. The claim should answer the question from Step 1 and be arguable.</li>
+        <li><strong>Evidence:</strong> Present the detail from Step 2 as an accurate paraphrase or as a short quotation. Do not assume that the reader will see the connection without explanation.</li>
+        <li><strong>Analysis:</strong> Explain how the evidence supports the claim. Describe the effect of the detail, interpret its meaning, and show why it matters to the larger argument.</li>
+      </ul>
+    </div>
+
+    <h3>Complete Analytical Paragraph</h3>
+    <div class="model">
+      <p><span class="part-label">Claim.</span> The Arlong Park arc suggests that freedom depends on control over one’s own knowledge, and Nami’s maps illustrate how a person’s skills can be turned against that person.</p>
+      <p><span class="part-label">Evidence.</span> Arlong compels Nami to draw maps for his crew, using her skill as a navigator to chart the seas on his behalf. While she works, the villagers remain silent under the threat of his crew, and Nami’s own ambition to draw a map of the entire world remains hidden from them.</p>
+      <p><span class="part-label">Analysis.</span> The map becomes a symbol of the gap between what Nami can do and what she is allowed to do. Because her knowledge of the sea serves Arlong, her ability to navigate becomes a tool of oppression. When she later rejects his authority, the same skill becomes an expression of freedom, which shows that the arc treats knowledge as the foundation of autonomy.</p>
+    </div>
+  </section>
+
+  <!-- Learning activities (Exam 2) -->
+  <section id="activities" aria-labelledby="activities-title">
+    <span class="section-tag">Chapter 4</span>
+    <h2 id="activities-title">Learning Activities</h2>
+    <p>Each activity has a goal, a task, and immediate feedback. Complete them in order. Your answers become final once you check them. Activities 2 through 7 and the practice quiz use the Arlong Park arc of <em>One Piece</em>.</p>
+
+    <article class="activity" aria-labelledby="act0-title">
+      <span class="activity-tag">Activity 1</span>
+      <figure class="activity-crew" style="float:right; margin:0 0 1rem 1.25rem; width:130px; text-align:center;"><img src="images/luffy.png" alt="Monkey D. Luffy from One Piece" width="130" height="150" style="width:130px; height:auto; border:3px solid var(--straw-red); border-radius:var(--radius); background:var(--parchment);" onerror="this.remove()"></figure>
+      <h3 id="act0-title">Practice Quiz</h3>
+      <p class="goal">Goal: Test your understanding of literary analysis terms and the Arlong Park arc.</p>
+      <p>Each question offers four choices. Answer all five questions in the current set, then select “Check answers.” Your answers become final once checked. Select “Next set” to load a new set. The quiz contains three sets, which rotate.</p>
+      <figure class="quiz-figure" style="margin:0 0 1.5rem; text-align:center;"><img src="images/rayleigh.png" alt="Silvers Rayleigh from One Piece" style="width:220px; height:auto; border:3px solid var(--ocean-deep); border-radius:var(--radius); background:var(--card);" onerror="this.remove()"></figure>
+      <form id="quiz" novalidate>
+      <p class="quiz-set-label" id="set-label" aria-live="polite"></p>
+      <div id="quiz-questions"></div>
+      <div class="btn-row">
+        <button type="button" class="btn-ghost" id="check-btn">Check answers</button>
+        <button type="button" class="btn-ghost" id="reset-btn">Next set</button>
+      </div>
+      <p class="score-line" id="score" aria-live="polite"></p>
+    </form>
+    </article>
+
+<article class="activity" aria-labelledby="act1-title">
+      <span class="activity-tag">Activity 2</span>
+      <figure class="activity-crew" style="float:right; margin:0 0 1rem 1.25rem; width:130px; text-align:center;"><img src="images/zoro.png" alt="Roronoa Zoro from One Piece" width="130" height="150" style="width:130px; height:auto; border:3px solid var(--straw-red); border-radius:var(--radius); background:var(--parchment);" onerror="this.remove()"></figure>
+      <h3 id="act1-title">Match the Device</h3>
+      <p class="goal">Goal: Identify a literary device by its effect on a sentence.</p>
+      <p>For each sentence, select the device that it uses, then select “Check matches.”</p>
+
+      <div class="match-row">
+        <label for="m1">“Nami’s maps were as precise as the stone walls of a fortress.”</label>
+        <select id="m1" data-answer="simile">
+          <option value="">Choose a device</option>
+          <option value="simile">Simile</option>
+          <option value="personification">Personification</option>
+          <option value="irony">Irony</option>
+          <option value="foreshadowing">Foreshadowing</option>
+        </select>
+      </div>
+      <div class="match-row">
+        <label for="m2">“The sea seemed to mock the fishmen’s ambitions.”</label>
+        <select id="m2" data-answer="personification">
+          <option value="">Choose a device</option>
+          <option value="simile">Simile</option>
+          <option value="personification">Personification</option>
+          <option value="irony">Irony</option>
+          <option value="foreshadowing">Foreshadowing</option>
+        </select>
+      </div>
+      <div class="match-row">
+        <label for="m3">“Arlong boasted that no one could challenge his rule, never suspecting that a young pirate was already approaching the harbor.”</label>
+        <select id="m3" data-answer="irony">
+          <option value="">Choose a device</option>
+          <option value="simile">Simile</option>
+          <option value="personification">Personification</option>
+          <option value="irony">Irony</option>
+          <option value="foreshadowing">Foreshadowing</option>
+        </select>
+      </div>
+      <div class="match-row">
+        <label for="m4">“The villagers lowered their heads and said nothing, a silence that would not last.”</label>
+        <select id="m4" data-answer="foreshadowing">
+          <option value="">Choose a device</option>
+          <option value="simile">Simile</option>
+          <option value="personification">Personification</option>
+          <option value="irony">Irony</option>
+          <option value="foreshadowing">Foreshadowing</option>
+        </select>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-ghost" data-check="match">Check matches</button>
+      </div>
+      <p class="score-line" id="match-score" aria-live="polite"></p>
+      <p class="feedback" id="match-feedback" aria-live="polite"></p>
+    </article>
+
+    <article class="activity" aria-labelledby="act2-title">
+      <span class="activity-tag">Activity 3</span>
+      <figure class="activity-crew" style="float:right; margin:0 0 1rem 1.25rem; width:130px; text-align:center;"><img src="images/nami.png" alt="Nami from One Piece" width="130" height="150" style="width:130px; height:auto; border:3px solid var(--straw-red); border-radius:var(--radius); background:var(--parchment);" onerror="this.remove()"></figure>
+      <h3 id="act2-title">Sort the Paragraph</h3>
+      <p class="goal">Goal: Separate the claim, evidence, and analysis in an analytical paragraph.</p>
+      <p>Each sentence below comes from one analytical paragraph about the Arlong Park arc. Label each sentence as a claim, evidence, or analysis.</p>
+
+      <ul class="sort-list">
+        <li>
+          <p>Arlong compels Nami to draw maps for his crew.</p>
+          <select aria-label="Label for: Arlong compels Nami to draw maps" data-answer="evidence">
+            <option value="">Choose a label</option>
+            <option value="claim">Claim</option>
+            <option value="evidence">Evidence</option>
+            <option value="analysis">Analysis</option>
+          </select>
+        </li>
+        <li>
+          <p>This arrangement shows that Arlong’s control extends even to Nami’s knowledge.</p>
+          <select aria-label="Label for: This arrangement shows that Arlong’s control" data-answer="analysis">
+            <option value="">Choose a label</option>
+            <option value="claim">Claim</option>
+            <option value="evidence">Evidence</option>
+            <option value="analysis">Analysis</option>
+          </select>
+        </li>
+        <li>
+          <p>Oda uses Nami’s forced map-making to argue that freedom depends on control over one’s own knowledge.</p>
+          <select aria-label="Label for: Oda uses Nami’s forced map-making" data-answer="claim">
+            <option value="">Choose a label</option>
+            <option value="claim">Claim</option>
+            <option value="evidence">Evidence</option>
+            <option value="analysis">Analysis</option>
+          </select>
+        </li>
+      </ul>
+
+      <div class="btn-row">
+        <button type="button" class="btn-ghost" data-check="sort">Check labels</button>
+      </div>
+      <p class="score-line" id="sort-score" aria-live="polite"></p>
+      <p class="feedback" id="sort-feedback" aria-live="polite"></p>
+    </article>
+
+    <article class="activity" aria-labelledby="act3-title">
+      <span class="activity-tag">Activity 4</span>
+      <figure class="activity-crew" style="float:right; margin:0 0 1rem 1.25rem; width:130px; text-align:center;"><img src="images/usopp.png" alt="Usopp from One Piece" width="130" height="150" style="width:130px; height:auto; border:3px solid var(--straw-red); border-radius:var(--radius); background:var(--parchment);" onerror="this.remove()"></figure>
+      <h3 id="act3-title">Build a Thesis</h3>
+      <p class="goal">Goal: Combine a claim verb and a reason into an arguable thesis.</p>
+      <p>Select one option in each column. The sentence updates as you choose, then select “Evaluate thesis” to read the feedback.</p>
+
+      <div class="builder">
+        <div>
+          <label for="verb" class="field-label">Claim verb</label>
+          <select id="verb">
+            <option value="suggests">suggests</option>
+            <option value="argues">argues</option>
+            <option value="reveals">reveals</option>
+          </select>
+        </div>
+        <div>
+          <label for="reason" class="field-label">Reason</label>
+          <select id="reason">
+            <option value="freedom depends on control over one’s own knowledge" data-strong="true">freedom depends on control over one’s own knowledge</option>
+            <option value="the village has a harbor" data-strong="false">the village has a harbor</option>
+            <option value="Arlong has a sawfish-like nose" data-strong="false">Arlong has a sawfish-like nose</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="thesis-output" aria-live="polite">
+        <p id="thesis-text"></p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-ghost" id="thesis-check">Evaluate thesis</button>
+      </div>
+      <p class="feedback" id="thesis-feedback" aria-live="polite"></p>
+    </article>
+
+    <article class="activity" aria-labelledby="act4-title">
+      <span class="activity-tag">Activity 5</span>
+      <figure class="activity-crew" style="float:right; margin:0 0 1rem 1.25rem; width:130px; text-align:center;"><img src="images/robin.png" alt="Nico Robin from One Piece" width="130" height="150" style="width:130px; height:auto; border:3px solid var(--straw-red); border-radius:var(--radius); background:var(--parchment);" onerror="this.remove()"></figure>
+      <h3 id="act4-title">Close Reading</h3>
+      <p class="goal">Goal: Infer meaning and point of view from a passage.</p>
+
+      <div class="passage">
+        <p>The village had grown quiet since the pirates arrived. Nami sat at her table, her pen moving steadily across the parchment, and she did not look up when footsteps approached. Every line she drew was a line she had been told to draw. Only at night, when the house was dark, did she trace a coastline that no one had ordered her to make.</p>
+      </div>
+
+      <div class="match-row">
+        <label for="cr1">1. The narration states that “every line she drew was a line she had been told to draw.” What does this detail mainly suggest?</label>
+        <select id="cr1" data-answer="b">
+          <option value="">Choose an answer</option>
+          <option value="a">Nami enjoys her work for its own sake.</option>
+          <option value="b">Nami’s skill serves someone else’s control.</option>
+          <option value="c">Nami is careless when she draws.</option>
+        </select>
+      </div>
+      <div class="match-row">
+        <label for="cr2">2. What does the contrast between the daytime work and the night-time drawing suggest?</label>
+        <select id="cr2" data-answer="a">
+          <option value="">Choose an answer</option>
+          <option value="a">Nami is keeping a private ambition alive.</option>
+          <option value="b">Nami is too tired to continue working.</option>
+          <option value="c">Nami is learning to read a new language.</option>
+        </select>
+      </div>
+      <div class="match-row">
+        <label for="cr3">3. From which point of view is the passage told?</label>
+        <select id="cr3" data-answer="b">
+          <option value="">Choose an answer</option>
+          <option value="a">First person</option>
+          <option value="b">Third-person limited, following Nami</option>
+          <option value="c">Third-person omniscient, knowing every character’s thoughts</option>
+        </select>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-ghost" data-check="close">Check answers</button>
+      </div>
+      <p class="score-line" id="close-score" aria-live="polite"></p>
+      <p class="feedback" id="close-feedback" aria-live="polite"></p>
+    </article>
+
+    <article class="activity" aria-labelledby="act5-title">
+      <span class="activity-tag">Activity 6</span>
+      <figure class="activity-crew" style="float:right; margin:0 0 1rem 1.25rem; width:130px; text-align:center;"><img src="images/brook.png" alt="Brook from One Piece" width="130" height="150" style="width:130px; height:auto; border:3px solid var(--straw-red); border-radius:var(--radius); background:var(--parchment);" onerror="this.remove()"></figure>
+      <h3 id="act5-title">Discuss and Give Feedback</h3>
+      <p class="goal">Goal: Test your reading with a partner and improve through peer feedback.</p>
+
+      <div class="prompt-card">
+        <p><strong>Prompt:</strong> Luffy defeats Arlong, but the village had endured years of Arlong’s rule. Does this resolution show that the villagers have regained their freedom, or does it suggest that they still depend on outside heroes? Defend your answer with one piece of evidence and one piece of analysis.</p>
+      </div>
+
+      <label for="draft" class="field-label">Your draft response</label>
+      <textarea id="draft" placeholder="Write your claim, evidence, and analysis here. Your draft remains on this page until you reload it."></textarea>
+
+      <h3>Peer Feedback Checklist</h3>
+      <p>Ask a partner to read your draft, then confirm each item that the draft satisfies.</p>
+      <ul class="peer-check">
+        <li><label><input type="checkbox" class="peer-item"><span>The claim is arguable rather than a summary.</span></label></li>
+        <li><label><input type="checkbox" class="peer-item"><span>The evidence comes directly from the text.</span></label></li>
+        <li><label><input type="checkbox" class="peer-item"><span>The analysis explains why the evidence matters.</span></label></li>
+      </ul>
+      <p class="score-line" id="peer-score" aria-live="polite"></p>
+    </article>
+
+    <article class="activity" aria-labelledby="act6-title">
+      <span class="activity-tag">Activity 7</span>
+      <figure class="activity-crew" style="float:right; margin:0 0 1rem 1.25rem; width:130px; text-align:center;"><img src="images/chopper.png" alt="Tony Tony Chopper from One Piece" width="130" height="150" style="width:130px; height:auto; border:3px solid var(--straw-red); border-radius:var(--radius); background:var(--parchment);" onerror="this.remove()"></figure>
+      <h3 id="act6-title">Apply It to Something You Read</h3>
+      <p class="goal">Goal: Transfer analysis skills to a text outside the classroom.</p>
+      <p>Choose a story, song, advertisement, or social media post that you encountered this week. Write three sentences: a claim about what the text is trying to make the audience feel or believe, a specific detail that supports your claim, and an explanation of how that detail produces the effect.</p>
+      <label for="real" class="field-label">Your three sentences</label>
+      <textarea id="real" placeholder="Claim. Evidence. Analysis."></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn-ghost" id="real-submit">Submit response</button>
+      </div>
+      <p class="status" id="real-status" aria-live="polite"></p>
+    </article>
+  </section>
+
+  
+
+  <!-- Assessments (Exam 3) -->
+  <section id="assessments" aria-labelledby="assessments-title">
+    <span class="section-tag">Chapter 5</span>
+    <h2 id="assessments-title">Assessments: The Bounty Board</h2>
+    <figure class="activity-crew" style="float:right; margin:0 0 1rem 1.25rem; width:130px; text-align:center;"><img src="images/chopper.png" alt="Tony Tony Chopper from One Piece" width="130" height="150" style="width:130px; height:auto; border:3px solid var(--straw-red); border-radius:var(--radius); background:var(--parchment);" onerror="this.remove()"></figure>
+    <p>Five assessment tools measure your mastery of literary analysis. Each tool has a clear purpose, gives immediate feedback, and contributes to a progress report for you and your instructor. Your results remain on this page until you reload it.</p>
+
+    <div class="table-wrap">
+      <table class="contrast-table">
+        <caption>Assessment tools, their purposes, and the feedback each provides</caption>
+        <thead>
+          <tr>
+            <th scope="col">Tool</th>
+            <th scope="col">Purpose</th>
+            <th scope="col">Feedback provided</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Bounty Board (quiz)</th>
+            <td>Measures results from Learning Activities 1 through 7.</td>
+            <td>A scorecard by activity and a final rank.</td>
+          </tr>
+          <tr>
+            <th scope="row">Captain’s Log (self-assessment)</th>
+            <td>Measures your ability to judge the model paragraph from the Literary Piece Example.</td>
+            <td>Comparison with an expert rating on each criterion.</td>
+          </tr>
+          <tr>
+            <th scope="row">Crew Review (peer review)</th>
+            <td>Measures your ability to apply the rubric to a paragraph built from Activity 3.</td>
+            <td>Agreement score compared with an expert rating.</td>
+          </tr>
+          <tr>
+            <th scope="row">Marine Standards (rubric)</th>
+            <td>Makes the scoring criteria explicit before you assess any work.</td>
+            <td>Reference only.</td>
+          </tr>
+          <tr>
+            <th scope="row">Log Report (progress report)</th>
+            <td>Summarizes your results for you and your instructor.</td>
+            <td>Progress bars, next steps, and a printable summary.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Assessment tools">
+      <button type="button" role="tab" id="tab-quiz" aria-selected="true" aria-controls="tool-quiz" data-tab="tool-quiz">Bounty Board</button>
+      <button type="button" role="tab" id="tab-rubric" aria-selected="false" aria-controls="tool-rubric" data-tab="tool-rubric" tabindex="-1">Marine Standards</button>
+      <button type="button" role="tab" id="tab-self" aria-selected="false" aria-controls="tool-self" data-tab="tool-self" tabindex="-1">Captain’s Log</button>
+      <button type="button" role="tab" id="tab-peer" aria-selected="false" aria-controls="tool-peer" data-tab="tool-peer" tabindex="-1">Crew Review</button>
+      <button type="button" role="tab" id="tab-report" aria-selected="false" aria-controls="tool-report" data-tab="tool-report" tabindex="-1">Log Report</button>
+    </div>
+
+    <!-- Bounty Board: graded quiz -->
+    <div class="tab-panel" role="tabpanel" id="tool-quiz" aria-labelledby="tab-quiz">
+      <div class="tool-card">
+        <figure class="activity-crew" style="float:right; margin:0 0 1rem 1.25rem; width:130px; text-align:center;"><img src="images/luffy.png" alt="Monkey D. Luffy from One Piece" width="130" height="150" style="width:130px; height:auto; border:3px solid var(--straw-red); border-radius:var(--radius); background:var(--parchment);" onerror="this.remove()"></figure>
+        <h3>Bounty Board: Graded Quiz</h3>
+        <p class="goal">Your scorecard collects results from Learning Activities 1 through 7. Nothing is repeated here: complete the activities, then submit to see your rank.</p>
+        <form id="bounty-form" novalidate>
+          <div id="bounty-scorecard"></div>
+          <div class="btn-row">
+            <button type="submit" class="btn-ghost" id="bounty-submit">Submit bounty</button>
+          </div>
+          <p class="score-line" id="bounty-status" aria-live="polite"></p>
+        </form>
+        <div class="rank-banner" id="bounty-result" hidden aria-live="polite" tabindex="-1"></div>
+      </div>
+    </div>
+
+    <!-- Captain's Log: self-assessment -->
+    <div class="tab-panel" role="tabpanel" id="tool-rubric" aria-labelledby="tab-rubric" hidden>
+      <div class="tool-card">
+        <figure class="activity-crew" style="float:right; margin:0 0 1rem 1.25rem; width:130px; text-align:center;"><img src="images/zoro.png" alt="Roronoa Zoro from One Piece" width="130" height="150" style="width:130px; height:auto; border:3px solid var(--straw-red); border-radius:var(--radius); background:var(--parchment);" onerror="this.remove()"></figure>
+        <h3>Marine Standards: Scoring Rubric</h3>
+        <p class="goal">Each criterion is scored from 1 to 4 points. Review these standards before you rate any paragraph.</p>
+        <div class="table-wrap">
+          <table class="contrast-table">
+            <caption>Analytical paragraph rubric</caption>
+            <thead>
+              <tr>
+                <th scope="col">Criterion</th>
+                <th scope="col">4 Excellent</th>
+                <th scope="col">3 Proficient</th>
+                <th scope="col">2 Developing</th>
+                <th scope="col">1 Beginning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Claim</th><td>Arguable and specific; names the text and its effect.</td><td>Arguable but general.</td><td>Mostly a statement of fact.</td><td>Missing or unclear.</td></tr>
+              <tr><th scope="row">Evidence</th><td>Specific details that directly support the claim.</td><td>Relevant evidence with some support.</td><td>Vague or loosely connected evidence.</td><td>No evidence from the text.</td></tr>
+              <tr><th scope="row">Analysis</th><td>Explains how and why the evidence supports the claim.</td><td>Explains the evidence unevenly.</td><td>Mostly restates the evidence.</td><td>No analysis.</td></tr>
+              <tr><th scope="row">Clarity</th><td>Precise, organized sentences that read smoothly.</td><td>Clear, with minor lapses.</td><td>Some confusing sentences or structure.</td><td>Hard to follow.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="tool-self" aria-labelledby="tab-self" hidden>
+      <div class="tool-card">
+        <figure class="activity-crew" style="float:right; margin:0 0 1rem 1.25rem; width:130px; text-align:center;"><img src="images/nami.png" alt="Nami from One Piece" width="130" height="150" style="width:130px; height:auto; border:3px solid var(--straw-red); border-radius:var(--radius); background:var(--parchment);" onerror="this.remove()"></figure>
+        <h3>Captain’s Log: Self-Assessment</h3>
+        <p class="goal">Read the model paragraph from the Literary Piece Example, then rate it on each criterion. Your ratings are compared with the expert rating.</p>
+        <div class="sample" id="self-sample"></div>
+        <div id="self-rubric"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" id="self-submit">Compare with the expert</button>
+        </div>
+        <p class="status" id="self-status" aria-live="polite"></p>
+        <div class="result-box" id="self-results" hidden aria-live="polite" tabindex="-1"></div>
+      </div>
+    </div>
+
+    <!-- Crew Review: peer review -->
+    <div class="tab-panel" role="tabpanel" id="tool-peer" aria-labelledby="tab-peer" hidden>
+      <div class="tool-card">
+        <figure class="activity-crew" style="float:right; margin:0 0 1rem 1.25rem; width:130px; text-align:center;"><img src="images/usopp.png" alt="Usopp from One Piece" width="130" height="150" style="width:130px; height:auto; border:3px solid var(--straw-red); border-radius:var(--radius); background:var(--parchment);" onerror="this.remove()"></figure>
+        <h3>Crew Review: Peer Review</h3>
+        <p class="goal">A crewmate assembled the sentences from Activity 3 into a paragraph. Rate it on each criterion as a peer reviewer would, then compare your ratings with the expert rating.</p>
+        <div class="sample" id="peer-sample"></div>
+        <div id="peer-rubric"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" id="peer-submit">Submit review</button>
+        </div>
+        <p class="status" id="peer-status" aria-live="polite"></p>
+        <div class="result-box" id="peer-results" hidden aria-live="polite" tabindex="-1"></div>
+      </div>
+    </div>
+
+    <!-- Marine Standards: scoring rubric -->
+    <div class="tab-panel" role="tabpanel" id="tool-report" aria-labelledby="tab-report" hidden>
+      <div class="tool-card">
+        <figure class="activity-crew" style="float:right; margin:0 0 1rem 1.25rem; width:130px; text-align:center;"><img src="images/robin.png" alt="Nico Robin from One Piece" width="130" height="150" style="width:130px; height:auto; border:3px solid var(--straw-red); border-radius:var(--radius); background:var(--parchment);" onerror="this.remove()"></figure>
+        <h3>Log Report: Progress Summary</h3>
+        <p class="goal">This report updates as you complete each tool. Print it, or copy the summary for your instructor.</p>
+        <div class="meter-row">
+          <div class="meter-label"><span>Bounty Board</span><span id="meter-quiz-text">Not yet taken</span></div>
+          <progress id="meter-quiz" value="0" max="100" aria-label="Bounty Board score percent"></progress>
+        </div>
+        <div class="meter-row">
+          <div class="meter-label"><span>Captain’s Log agreement</span><span id="meter-self-text">Not yet taken</span></div>
+          <progress id="meter-self" value="0" max="100" aria-label="Captain’s Log agreement percent"></progress>
+        </div>
+        <div class="meter-row">
+          <div class="meter-label"><span>Crew Review agreement</span><span id="meter-peer-text">Not yet taken</span></div>
+          <progress id="meter-peer" value="0" max="100" aria-label="Crew Review agreement percent"></progress>
+        </div>
+        <div id="report-output" class="report-output" aria-live="polite"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" id="refresh-btn">Refresh summary</button>
+          <button type="button" class="btn-ghost" id="print-btn">Print report</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHECKLIST ============ -->
+  <section id="final-exam" aria-labelledby="final-title">
+    <span class="section-tag">Chapter 6</span>
+    <h2 id="final-title">Final Test</h2>
+    <figure class="activity-crew" style="float:right; margin:0 0 1rem 1.25rem; width:150px; text-align:center;"><img src="images/luffy.png" alt="Monkey D. Luffy from One Piece" width="150" height="170" style="width:150px; height:auto; border:3px solid var(--straw-red); border-radius:var(--radius); background:var(--parchment);" onerror="this.remove()"></figure>
+    <p>The final test has three parts. Answer the test questions, play the games, and then share your feedback. Scoring 4 or more out of 5 on the test unlocks the One Piece World, and a perfect score of 5 out of 5 earns a special message from Silvers Rayleigh.</p>
+
+    <h3>Part 1: Test Questions</h3>
+    <p>Answer all five questions. You receive feedback after each answer, and your results appear after you submit.</p>
+    <form id="exam4-form" novalidate>
+      <div id="exam4-questions"></div>
+      <div class="btn-row">
+        <button type="submit" class="btn-ghost" id="exam4-submit">Submit test</button>
+        <button type="button" class="btn-ghost" id="exam4-retake" hidden>Retake test</button>
+      </div>
+      <p class="status" id="exam4-status" aria-live="polite"></p>
+    </form>
+    <div class="result-box" id="exam4-results" hidden tabindex="-1" aria-live="polite"></div>
+    <div class="tool-card" id="rayleigh-panel" hidden>
+      <figure class="crew" style="float:right; margin:0 0 1rem 1.25rem; width:150px; text-align:center;"><img src="images/rayleigh.png" alt="Silvers Rayleigh from One Piece" width="150" height="180" style="width:150px; height:auto; border:3px solid var(--straw-red); border-radius:var(--radius); background:var(--parchment);" onerror="this.remove()"><figcaption>Silvers Rayleigh</figcaption></figure>
+      <p class="band">Congratulations!</p>
+      <p>You have completed this literary analysis guide. You are ready to explore the Grand Line.</p>
+      <p class="locked-note">Silvers Rayleigh</p>
+    </div>
+
+    <h3>Part 2: Games</h3>
+    <p>Play any of the four games below. Each one builds a skill that literary analysis requires. The games are practice, so they do not change your test score.</p>
+    <div class="btn-row">
+      <button type="button" class="btn-ghost" id="sound-toggle" aria-pressed="true">Sound: on</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Games">
+      <button type="button" role="tab" id="tab-game-run" aria-selected="true" aria-controls="game-run" data-game="run">Evidence Run</button>
+      <button type="button" role="tab" id="tab-game-bomb" aria-selected="false" aria-controls="game-bomb" data-game="bomb" tabindex="-1">Thesis Bomb Arena</button>
+      <button type="button" role="tab" id="tab-game-sea" aria-selected="false" aria-controls="game-sea" data-game="sea" tabindex="-1">Grand Line Sea Battle</button>
+      <button type="button" role="tab" id="tab-game-devil" aria-selected="false" aria-controls="game-devil" data-game="devil" tabindex="-1">Devil Fruit Match</button>
+    </div>
+
+    <div class="tab-panel" role="tabpanel" id="game-run" aria-labelledby="tab-game-run">
+      <figure class="activity-crew" style="float:right; margin:0 0 1rem 1.25rem; width:130px; text-align:center;"><img src="images/zoro.png" alt="Roronoa Zoro from One Piece" width="130" height="150" style="width:130px; height:auto; border:3px solid var(--straw-red); border-radius:var(--radius); background:var(--parchment);" onerror="this.remove()"></figure>
+      <p>Run across the Grand Line as Luffy. Collect <strong>E</strong> blocks for evidence and <strong>A</strong> coins for analysis. Avoid <strong>S</strong> plot summaries, which only report what happens. Each run lasts three minutes.</p>
+      <div class="btn-row">
+        <button type="button" class="btn" id="run-start">Start the run</button>
+        <button type="button" class="btn-ghost" id="run-jump" hidden>Jump</button>
+      </div>
+      <div class="game-stage" id="run-area" hidden>
+        <div class="hud">
+          <span id="run-time">Time 3:00</span>
+          <span id="run-score">Score 0</span>
+          <span id="run-lives">Lives: 3</span>
+        </div>
+        <canvas id="run-canvas" width="800" height="360" role="img" aria-label="Evidence Run side-scrolling game. Press Space or the Up arrow, or tap the game, to jump. Collect E evidence blocks and A analysis coins, and avoid S plot summaries."></canvas>
+        <p class="sr-status" id="run-live" aria-live="polite"></p>
+      </div>
+      <div class="result-box" id="run-results" hidden tabindex="-1" aria-live="polite"></div>
+    </div>
+
+    <div class="tab-panel" role="tabpanel" id="game-bomb" aria-labelledby="tab-game-bomb" hidden>
+      <figure class="activity-crew" style="float:right; margin:0 0 1rem 1.25rem; width:130px; text-align:center;"><img src="images/usopp.png" alt="Usopp from One Piece" width="130" height="150" style="width:130px; height:auto; border:3px solid var(--straw-red); border-radius:var(--radius); background:var(--parchment);" onerror="this.remove()"></figure>
+      <p>Place bombs to clear the breakable blocks. Each block hides either a weak statement or a strong thesis. Collect three strong theses before time runs out. Use the arrow keys or WASD to move, Space to place a bomb, or use the buttons below.</p>
+      <div class="btn-row">
+        <button type="button" class="btn" id="bomb-start">Start the arena</button>
+      </div>
+      <div class="game-stage" id="bomb-area" hidden>
+        <div class="hud">
+          <span id="bomb-time">Time 1:30</span>
+          <span id="bomb-collected">Strong theses 0 of 3</span>
+          <span id="bomb-score">Score 0</span>
+          <span id="bomb-lives">Lives: 3</span>
+        </div>
+        <canvas id="bomb-canvas" width="440" height="280" role="img" aria-label="Thesis Bomb Arena grid. Move with the arrow keys or WASD, and place bombs with Space."></canvas>
+        <div class="dpad" aria-label="Movement and bomb controls">
+          <span></span><button type="button" class="btn-ghost" id="bomb-up" aria-label="Move up">Up</button><span></span>
+          <button type="button" class="btn-ghost" id="bomb-left" aria-label="Move left">Left</button>
+          <button type="button" class="btn" id="bomb-place" aria-label="Place a bomb">Bomb</button>
+          <button type="button" class="btn-ghost" id="bomb-right" aria-label="Move right">Right</button>
+          <span></span><button type="button" class="btn-ghost" id="bomb-down" aria-label="Move down">Down</button><span></span>
+        </div>
+        <p class="game-note" id="bomb-note" aria-live="polite"></p>
+      </div>
+      <div class="result-box" id="bomb-results" hidden tabindex="-1" aria-live="polite"></div>
+    </div>
+
+    <div class="tab-panel" role="tabpanel" id="game-sea" aria-labelledby="tab-game-sea" hidden>
+      <figure class="activity-crew" style="float:right; margin:0 0 1rem 1.25rem; width:130px; text-align:center;"><img src="images/nami.png" alt="Nami from One Piece" width="130" height="150" style="width:130px; height:auto; border:3px solid var(--straw-red); border-radius:var(--radius); background:var(--parchment);" onerror="this.remove()"></figure>
+      <p>Fire at the sea tiles to find the strong theses. Each tile hides either a strong thesis, which is a hit, or a weak statement, which is a miss. Find all four strong theses to win.</p>
+      <div class="btn-row">
+        <button type="button" class="btn" id="sea-start">Start the battle</button>
+      </div>
+      <div id="sea-area" hidden>
+        <div class="hud">
+          <span id="sea-hits">Hits 0 of 4</span>
+          <span id="sea-shots">Shots 0</span>
+          <span id="sea-score">Score 0</span>
+        </div>
+        <div class="sea-grid" id="sea-grid" role="group" aria-label="Sea grid with sixteen tiles"></div>
+        <p class="game-note" id="sea-note" aria-live="polite"></p>
+      </div>
+      <div class="result-box" id="sea-results" hidden tabindex="-1" aria-live="polite"></div>
+    </div>
+
+    <div class="tab-panel" role="tabpanel" id="game-devil" aria-labelledby="tab-game-devil" hidden>
+      <figure class="activity-crew" style="float:right; margin:0 0 1rem 1.25rem; width:130px; text-align:center;"><img src="images/robin.png" alt="Nico Robin from One Piece" width="130" height="150" style="width:130px; height:auto; border:3px solid var(--straw-red); border-radius:var(--radius); background:var(--parchment);" onerror="this.remove()"></figure>
+      <p>Match each literary device with the sentence that shows it. Flip two cards at a time. Each match is explained, so the game teaches as well as tests.</p>
+      <div class="btn-row">
+        <button type="button" class="btn" id="devil-start">Shuffle the fruits</button>
+      </div>
+      <div id="devil-area" hidden>
+        <div class="hud">
+          <span id="devil-moves">Moves 0</span>
+          <span id="devil-matched">Matched 0 of 6</span>
+        </div>
+        <div class="devil-grid" id="devil-grid" role="group" aria-label="Memory cards"></div>
+        <p class="game-note" id="devil-note" aria-live="polite"></p>
+      </div>
+      <div class="result-box" id="devil-results" hidden tabindex="-1" aria-live="polite"></div>
+    </div>
+
+
+    <div class="fb-form" id="feedback-form" hidden>
+      <h3>Share Your Feedback</h3>
+      <p>Rate your experience and tell us what would help you learn more. Your feedback is kept only while this page is open.</p>
+      <form id="feedback-submit-form" novalidate>
+        <fieldset>
+          <legend>Rating (1 to 5 stars)</legend>
+          <div class="stars">
+            <label><input type="radio" name="stars" value="1"> <span>1 star</span></label>
+            <label><input type="radio" name="stars" value="2"> <span>2 stars</span></label>
+            <label><input type="radio" name="stars" value="3"> <span>3 stars</span></label>
+            <label><input type="radio" name="stars" value="4"> <span>4 stars</span></label>
+            <label><input type="radio" name="stars" value="5"> <span>5 stars</span></label>
+          </div>
+        </fieldset>
+        <label for="fb-comment" class="field-label">Comments</label>
+        <textarea id="fb-comment" rows="4" placeholder="What did you find helpful, and what should change?"></textarea>
+        <div class="btn-row">
+          <button type="submit" class="btn-ghost" id="fb-submit">Submit feedback</button>
+        </div>
+        <p class="status" id="fb-status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <h3>Part 3: One Piece World</h3>
+    <p class="locked-note" id="world-locked">Score 4 or more out of 5 on the test to unlock this part.</p>
+    <div class="tool-card" id="world-unlocked" hidden>
+      <p class="band">Congratulations!</p>
+      <p>You are now proficient in literary analysis and ready to explore the One Piece World.</p>
+    </div>
+  </section>
+
+  <section id="checklist" aria-labelledby="checklist-title">
+    <span class="section-tag">Chapter 7</span>
+    <h2 id="checklist-title">Analysis Checklist</h2>
+    <p>Review this checklist before you submit any literary analysis. Your progress remains on this page until you reload it.</p>
+
+    <div class="progress-wrap">
+      <p class="progress-label" id="progress-text">0 of 6 complete</p>
+      <progress id="progress" value="0" max="6" aria-labelledby="progress-text"></progress>
+    </div>
+
+    <ul class="checklist">
+      <li><label><input type="checkbox" class="check-item"><span>My thesis makes an arguable claim rather than a plot summary.</span></label></li>
+      <li><label><input type="checkbox" class="check-item"><span>I have included at least two pieces of evidence from the text.</span></label></li>
+      <li><label><input type="checkbox" class="check-item"><span>Each piece of evidence is followed by my own analysis.</span></label></li>
+      <li><label><input type="checkbox" class="check-item"><span>I have explained how the element I chose supports my claim.</span></label></li>
+      <li><label><input type="checkbox" class="check-item"><span>I have considered a counterargument and responded to it.</span></label></li>
+      <li><label><input type="checkbox" class="check-item"><span>My conclusion extends the argument rather than merely restating the thesis.</span></label></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p><strong>Group Members</strong></p>
+    <ul>
+      <li>Rafael Orito III</li>
+      <li>Jashmine Borje</li>
+      <li>Romalyn Nazareta</li>
+      <li>Sheena Mae Basan</li>
+      <li>KC Yacon</li>
+    </ul>
+    <p>Read Between the Waves is a learning site for literary analysis, inspired by the adventure and visual style of <em>One Piece</em>. Fonts: Alfa Slab One and Source Serif 4.</p>
+  </div>
+</footer>
+
+<script>
+  // =====================================================
+  // Learning activities (Exam 2)
+  // =====================================================
+  function setFeedback(el, text, ok) {
+    el.textContent = text;
+    el.className = "feedback " + (ok ? "correct" : "incorrect");
+  }
+
+  function checkSelects(selector, scoreId, feedbackId, goodMsg, badMsg) {
+    const selects = document.querySelectorAll(selector);
+    const checkName = feedbackId.replace("-feedback", "");
+    const checkBtn = document.querySelector('[data-check="' + checkName + '"]');
+    let correct = 0, missing = 0;
+    selects.forEach(function (sel) {
+      sel.style.borderColor = "";
+      if (!sel.value) { missing++; sel.style.borderColor = "var(--straw-red)"; return; }
+      if (sel.value === sel.dataset.answer) { correct++; sel.style.borderColor = "var(--ocean-mid)"; }
+      else { sel.style.borderColor = "var(--straw-red)"; }
+    });
+    document.getElementById(scoreId).textContent = "Score: " + correct + " of " + selects.length;
+    if (missing === 0) {
+      activityScores[feedbackId] = { correct: correct, total: selects.length };
+      selects.forEach(function (sel) { sel.disabled = true; });
+      if (checkBtn) checkBtn.disabled = true;
+    }
+    const fb = document.getElementById(feedbackId);
+    if (missing === 0 && correct === selects.length) setFeedback(fb, goodMsg, true);
+    else if (missing > 0) setFeedback(fb, "Some items are still unanswered.", false);
+    else setFeedback(fb, badMsg, false);
+  }
+
+  function resetSelects(selector, scoreId, feedbackId) {
+    document.querySelectorAll(selector).forEach(function (sel) { sel.value = ""; sel.style.borderColor = ""; });
+    document.getElementById(scoreId).textContent = "";
+    const fb = document.getElementById(feedbackId);
+    fb.textContent = ""; fb.className = "feedback";
+  }
+
+  document.querySelector('[data-check="match"]').addEventListener("click", function () {
+    checkSelects("select[id^='m']", "match-score", "match-feedback",
+      "Every device is identified correctly. Notice how each device changes the effect of its sentence.",
+      "Some matches are incorrect. Consider what each device compares or does.");
+  });
+
+  document.querySelector('[data-check="sort"]').addEventListener("click", function () {
+    checkSelects(".sort-list select", "sort-score", "sort-feedback",
+      "Correct. The claim makes the argument, the evidence presents the text, and the analysis explains its significance.",
+      "Reread the sentences. Evidence describes the text, while analysis explains why the evidence matters.");
+  });
+
+  document.querySelector('[data-check="close"]').addEventListener("click", function () {
+    checkSelects("select[id^='cr']", "close-score", "close-feedback",
+      "All three answers match the passage. Strong readers infer meaning from small details.",
+      "Reread the passage. Pay attention to the contrast between the daytime work and the night-time drawing.");
+  });
+
+  const verb = document.getElementById("verb");
+  const reason = document.getElementById("reason");
+  const thesisText = document.getElementById("thesis-text");
+  function updateThesis() {
+    thesisText.textContent = "In the Arlong Park arc, Oda " + verb.value + " that " + reason.value + ".";
+  }
+  [verb, reason].forEach(function (el) { el.addEventListener("change", updateThesis); });
+  updateThesis();
+
+  document.getElementById("thesis-check").addEventListener("click", function () {
+    const option = reason.options[reason.selectedIndex];
+    const fb = document.getElementById("thesis-feedback");
+    activityScores["thesis-feedback"] = { correct: option.dataset.strong === "true" ? 1 : 0, total: 1 };
+    verb.disabled = true;
+    reason.disabled = true;
+    this.disabled = true;
+    if (option.dataset.strong === "true") {
+      setFeedback(fb, "Strong choice. This reason is an arguable interpretation, so it gives the essay a claim to prove.", true);
+    } else {
+      setFeedback(fb, "This reason is a fact about the story rather than an interpretation. Choose a reason that explains what the text means.", false);
+    }
+  });
+
+  const peerItems = document.querySelectorAll(".peer-item");
+  function updatePeer() {
+    const done = Array.from(peerItems).filter(function (i) { return i.checked; }).length;
+    document.getElementById("peer-score").textContent = "Peer review: " + done + " of " + peerItems.length + " items confirmed";
+    activityScores["peer-score"] = { correct: done, total: peerItems.length };
+  }
+  peerItems.forEach(function (i) { i.addEventListener("change", updatePeer); });
+
+  document.getElementById("real-submit").addEventListener("click", function () {
+    const ta = document.getElementById("real");
+    const status = document.getElementById("real-status");
+    const text = ta.value.trim();
+    if (!text) {
+      status.textContent = "Write your three sentences before submitting.";
+      status.className = "status warn";
+      return;
+    }
+    activityScores.real = { correct: text.length >= 30 ? 1 : 0, total: 1 };
+    ta.disabled = true;
+    this.disabled = true;
+    status.textContent = "Response submitted. It is now final and appears in your Log Report.";
+    status.className = "status ok";
+  });
+
+  // =====================================================
+  // Practice quiz: three sets of five questions, four choices each
+  const QUIZ_SETS = [
+    [
+      { text: "Which element refers to the central message that a text communicates about life?",
+        options: ["Setting", "Theme", "Motif", "Tone"], answer: 1,
+        why: "Theme is the central message. Setting is the time and place, motif is a recurring image, and tone is the writer’s attitude." },
+      { text: "Which point of view allows a narrator to know the thoughts of all characters?",
+        options: ["First person", "Third-person limited", "Third-person omniscient", "Second person"], answer: 2,
+        why: "Third-person omniscient allows the narrator to know the thoughts of every character. First person limits the narrator to “I,” and third-person limited follows one character." },
+      { text: "In the Arlong Park arc, what is Nami forced to do for Arlong?",
+        options: ["Cook meals for his crew", "Draw maps for his crew", "Fight the Straw Hat Pirates", "Steal treasure from the village"], answer: 1,
+        why: "Arlong forces Nami to draw maps for his crew, which turns her navigational skill into a tool of his control." },
+      { text: "Which thesis is the strongest for an analysis of the Arlong Park arc?",
+        options: ["The Arlong Park arc contains a fight between Luffy and Arlong.", "Oda uses Nami’s forced map-making to argue that freedom depends on control over one’s own knowledge.", "Nami is the navigator of the Straw Hat Pirates.", "The arc takes place in Cocoyashi Village."], answer: 1,
+        why: "This thesis is arguable and identifies both the technique and the claim. The other options are factual statements or plot summaries." },
+      { text: "Dramatic irony occurs when:",
+        options: ["A character says the opposite of what the character means.", "The outcome contradicts what the reader expected.", "The audience knows something that a character does not.", "A symbol appears for the first time in the text."], answer: 2,
+        why: "Dramatic irony depends on the audience possessing knowledge that a character lacks." }
+    ],
+    [
+      { text: "A recurring image or pattern that develops a theme across a text is called a:",
+        options: ["Motif", "Simile", "Thesis", "Plot point"], answer: 0,
+        why: "A motif recurs and accumulates meaning. A simile is a comparison, and a thesis is an argument." },
+      { text: "The writer’s attitude toward the subject is known as:",
+        options: ["Mood", "Tone", "Imagery", "Theme"], answer: 1,
+        why: "Tone is the writer’s attitude. Mood is the feeling that the text creates in the reader." },
+      { text: "Situational irony occurs when:",
+        options: ["A narrator speaks sarcastically.", "The outcome contradicts what was expected.", "The audience knows more than a character does.", "A symbol appears early in the text."], answer: 1,
+        why: "Situational irony involves a gap between expectation and outcome." },
+      { text: "Who is Nami’s adoptive mother, whose memories recur throughout the Arlong Park arc?",
+        options: ["Nojiko", "Bellemere", "Makino", "Kaya"], answer: 1,
+        why: "Bellemere is Nami’s adoptive mother. Her memories recur throughout the arc, and Arlong’s violence against her shapes Nami’s motives." },
+      { text: "Which detail provides the best evidence for a claim that Arlong controls Cocoyashi Village through fear?",
+        options: ["The village has a harbor.", "The villagers pay Arlong and hesitate to resist his crew.", "Nami draws maps in her spare time.", "The sea is calm in the morning."], answer: 1,
+        why: "Evidence must relate directly to the claim. The villagers’ payments and hesitation show that fear, rather than consent, sustains Arlong’s control." }
+    ],
+    [
+      { text: "Which device makes a comparison using the words “like” or “as”?",
+        options: ["Metaphor", "Simile", "Personification", "Irony"], answer: 1,
+        why: "A simile is an explicit comparison that uses “like” or “as.” A metaphor makes the comparison without those words." },
+      { text: "Personification is best defined as:",
+        options: ["Exaggeration for effect", "A comparison using “like” or “as”", "Giving human qualities to nonhuman things", "The repetition of a particular image"], answer: 2,
+        why: "Personification attributes human characteristics to objects, animals, or ideas." },
+      { text: "In the Arlong Park arc, what does Nami’s map most likely symbolize?",
+        options: ["Her loyalty to Arlong", "The pirates’ wealth", "Her freedom and her dream of charting the world", "The harbor of Cocoyashi Village"], answer: 2,
+        why: "The map represents Nami’s skill and her ambition to chart the world, which Arlong attempts to control." },
+      { text: "Which statement best describes a thesis?",
+        options: ["A summary of the plot", "An arguable claim about the text", "A list of quotations", "A question that has no answer"], answer: 1,
+        why: "A thesis is an arguable claim that the rest of the analysis supports." },
+      { text: "Which sequence correctly orders the parts of a body paragraph?",
+        options: ["Analysis, evidence, claim", "Claim, evidence, analysis", "Evidence, claim, analysis", "Claim, analysis, evidence"], answer: 1,
+        why: "A body paragraph begins with a claim, presents evidence, and then explains the analysis that connects the evidence to the claim." }
+    ]
+  ];
+
+  const activityScores = {};
+  let setIndex = 0;
+  const quizContainer = document.getElementById("quiz-questions");
+  const setLabel = document.getElementById("set-label");
+  const scoreEl = document.getElementById("score");
+  const checkBtn = document.getElementById("check-btn");
+  const resetBtn = document.getElementById("reset-btn");
+
+  function renderQuiz() {
+    quizContainer.innerHTML = "";
+    setLabel.textContent = "Set " + (setIndex + 1) + " of " + QUIZ_SETS.length;
+    QUIZ_SETS[setIndex].forEach(function (q, i) {
+      const card = document.createElement("div");
+      card.className = "quiz-card";
+
+      const fs = document.createElement("fieldset");
+      const legend = document.createElement("legend");
+      legend.textContent = (i + 1) + ". " + q.text;
+      fs.appendChild(legend);
+
+      q.options.forEach(function (opt, j) {
+        const label = document.createElement("label");
+        label.className = "choice";
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "set" + setIndex + "-q" + i;
+        input.value = String(j);
+        const span = document.createElement("span");
+        span.textContent = String.fromCharCode(65 + j) + ". " + opt;
+        label.appendChild(input);
+        label.appendChild(span);
+        fs.appendChild(label);
+      });
+
+      const fb = document.createElement("p");
+      fb.className = "feedback";
+      fb.id = "fb-" + i;
+      fb.setAttribute("aria-live", "polite");
+      fs.appendChild(fb);
+
+      card.appendChild(fs);
+      quizContainer.appendChild(card);
+    });
+    scoreEl.textContent = "";
+    checkBtn.disabled = false;
+  }
+
+  checkBtn.addEventListener("click", function () {
+    const set = QUIZ_SETS[setIndex];
+    let correct = 0;
+    let unanswered = 0;
+    set.forEach(function (q, i) {
+      const fb = document.getElementById("fb-" + i);
+      const selected = document.querySelector('input[name="set' + setIndex + '-q' + i + '"]:checked');
+      fb.className = "feedback";
+      if (!selected) {
+        unanswered++;
+        fb.textContent = "No answer selected.";
+        fb.classList.add("incorrect");
+        return;
+      }
+      if (parseInt(selected.value, 10) === q.answer) {
+        correct++;
+        fb.textContent = "Correct. " + q.why;
+        fb.classList.add("correct");
+      } else {
+        fb.textContent = "Incorrect. The correct answer is " + String.fromCharCode(65 + q.answer) + ". " + q.why;
+        fb.classList.add("incorrect");
+      }
+    });
+    scoreEl.textContent = unanswered
+      ? "Score: " + correct + " of " + set.length + ". Please answer every question to complete the set."
+      : "Score: " + correct + " of " + set.length + ". Answers are now final.";
+    if (!unanswered) {
+      activityScores.quiz = { correct: correct, total: set.length };
+      document.querySelectorAll('#quiz input[type="radio"]').forEach(function (r) { r.disabled = true; });
+      checkBtn.disabled = true;
+    }
+  });
+
+  resetBtn.addEventListener("click", function () {
+    setIndex = (setIndex + 1) % QUIZ_SETS.length;
+    renderQuiz();
+  });
+
+  renderQuiz();
+
+  // Analysis checklist progress
+  const items = document.querySelectorAll(".check-item");
+  const progress = document.getElementById("progress");
+  const progressText = document.getElementById("progress-text");
+  function updateProgress() {
+    const done = Array.from(items).filter(function (i) { return i.checked; }).length;
+    progress.value = done;
+    progressText.textContent = done + " of " + items.length + " complete";
+  }
+  items.forEach(function (i) { i.addEventListener("change", updateProgress); });
+  // =====================================================
+  // Assessments (Exam 3)
+  // =====================================================
+  const asState = { quiz: null, self: null, peer: null };
+
+  // Tabs with keyboard support
+  const asTabs = Array.from(document.querySelectorAll('[role="tab"][data-tab]'));
+  function asSelectTab(tab) {
+    asTabs.forEach(function (t) {
+      const active = t === tab;
+      t.setAttribute("aria-selected", active ? "true" : "false");
+      t.tabIndex = active ? 0 : -1;
+      document.getElementById(t.dataset.tab).hidden = !active;
+    });
+    tab.focus();
+    if (tab.dataset.tab === "tool-report") asRenderReport();
+  }
+  asTabs.forEach(function (t, idx) {
+    t.addEventListener("click", function () { asSelectTab(t); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const next = e.key === "ArrowRight" ? (idx + 1) % asTabs.length : (idx - 1 + asTabs.length) % asTabs.length;
+        asSelectTab(asTabs[next]);
+      }
+    });
+  });
+
+  function asEscape(text) {
+    return String(text).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // Activity Scorecard: every score comes from the Learning Activities themselves.
+  // No question is repeated here.
+  const scorecardItems = [
+    { key: "quiz", label: "Activity 1: Practice Quiz", max: 5 },
+    { key: "match-feedback", label: "Activity 2: Match the Device", max: 4 },
+    { key: "sort-feedback", label: "Activity 3: Sort the Paragraph", max: 3 },
+    { key: "thesis-feedback", label: "Activity 4: Build a Thesis", max: 1 },
+    { key: "close-feedback", label: "Activity 5: Close Reading", max: 3 },
+    { key: "peer-score", label: "Activity 6: Discuss and Give Feedback", max: 3 },
+    { key: "real", label: "Activity 7: Apply It to Something You Read", max: 1 }
+  ];
+
+  document.getElementById("bounty-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const status = document.getElementById("bounty-status");
+    const container = document.getElementById("bounty-scorecard");
+    const box = document.getElementById("bounty-result");
+
+    let earned = 0, possible = 0, completed = 0;
+    const topics = {};
+    let rows = "";
+    scorecardItems.forEach(function (item) {
+      const r = activityScores[item.key];
+      const got = r ? r.correct : 0;
+      possible += item.max;
+      if (r) { earned += got; completed++; }
+      topics[item.label] = { right: got, total: item.max };
+      rows += "<tr><th scope=\"row\">" + asEscape(item.label) + "</th><td>" +
+        (r ? "Completed" : "Not yet completed") + "</td><td>" + got + " of " + item.max + "</td></tr>";
+    });
+
+    container.innerHTML = "<table class=\"contrast-table\"><caption>Activity scorecard</caption>" +
+      "<thead><tr><th scope=\"col\">Learning Activity</th><th scope=\"col\">Status</th><th scope=\"col\">Score</th></tr></thead>" +
+      "<tbody>" + rows + "</tbody></table>";
+
+    const percent = Math.round((earned / possible) * 100);
+    asState.quiz = { correct: earned, total: possible, percent: percent, topics: topics };
+
+    const rank = percent >= 90 ? "Supernova Analyst" : percent >= 70 ? "Rising Pirate" : "Rookie Navigator";
+    const message = completed < scorecardItems.length
+      ? "You have completed " + completed + " of " + scorecardItems.length + " activities. Complete the remaining activities to raise your score."
+      : percent >= 90
+        ? "Your work across every activity is exceptional. You identify elements, terms, and thesis statements with precision."
+        : percent >= 70
+          ? "Your work shows solid command of the material. Review the activities where you scored lowest."
+          : "Your work provides a foundation to build on. Revisit the Key Elements and the Literary Piece Example, then complete the activities again.";
+
+    box.innerHTML = "<h3>Rank: " + rank + "</h3><p>Score: " + earned + " of " + possible + " (" + percent + "%)</p><p>" + message + "</p>";
+    box.hidden = false;
+    box.focus();
+    status.textContent = "Scorecard updated from your activity results.";
+    status.className = "score-line";
+  });
+
+  // Rubric-based reviews (Captain's Log and Crew Review)
+  const asCriteria = ["Claim", "Evidence", "Analysis", "Clarity"];
+  const asLevels = { 4: "4 Excellent", 3: "3 Proficient", 2: "2 Developing", 1: "1 Beginning" };
+  const asExpertSelf = { Claim: 4, Evidence: 3, Analysis: 4, Clarity: 4 };
+  const asExpertPeer = { Claim: 3, Evidence: 3, Analysis: 3, Clarity: 2 };
+
+  function asBuildRubric(containerId, prefix) {
+    const container = document.getElementById(containerId);
+    asCriteria.forEach(function (c) {
+      const row = document.createElement("div");
+      row.className = "rubric-row";
+      const label = document.createElement("label");
+      label.htmlFor = prefix + "-" + c.toLowerCase();
+      label.className = "field-label";
+      label.style.margin = "0";
+      label.textContent = c;
+      const select = document.createElement("select");
+      select.id = prefix + "-" + c.toLowerCase();
+      const blank = document.createElement("option");
+      blank.value = "";
+      blank.textContent = "Choose a level";
+      select.appendChild(blank);
+      [4, 3, 2, 1].forEach(function (lvl) {
+        const opt = document.createElement("option");
+        opt.value = String(lvl);
+        opt.textContent = asLevels[lvl];
+        select.appendChild(opt);
+      });
+      row.appendChild(label);
+      row.appendChild(select);
+      container.appendChild(row);
+    });
+  }
+  asBuildRubric("self-rubric", "self");
+  asBuildRubric("peer-rubric", "peer");
+
+  // Sample texts come from the Learning Activities and the Literary Piece Example
+  document.getElementById("self-sample").innerHTML = document.querySelector(".model").innerHTML;
+  const sortSentences = Array.from(document.querySelectorAll(".sort-list p")).map(function (p) { return p.textContent; });
+  document.getElementById("peer-sample").innerHTML = "<p>" + sortSentences.map(asEscape).join(" ") + "</p>";
+
+  function asLockReview(prefix, button) {
+    asCriteria.forEach(function (c) {
+      document.getElementById(prefix + "-" + c.toLowerCase()).disabled = true;
+    });
+    button.disabled = true;
+  }
+
+  function asCompare(prefix, expert, key, resultId, statusId, label) {
+    const status = document.getElementById(statusId);
+    const ratings = {};
+    const missing = [];
+    asCriteria.forEach(function (c) {
+      const v = document.getElementById(prefix + "-" + c.toLowerCase()).value;
+      if (!v) missing.push(c);
+      ratings[c] = v ? parseInt(v, 10) : null;
+    });
+    if (missing.length) {
+      status.textContent = "Rate every criterion. Missing: " + missing.join(", ") + ".";
+      status.className = "status warn";
+      return;
+    }
+    let agree = 0;
+    let rows = "";
+    asCriteria.forEach(function (c) {
+      const ok = Math.abs(ratings[c] - expert[c]) <= 1;
+      if (ok) agree++;
+      rows += '<p class="result-item"><strong>' + c + ":</strong> you " + asLevels[ratings[c]] + ", expert " + asLevels[expert[c]] + '. <span class="' + (ok ? "ok-text" : "bad-text") + '">' +
+        (ok ? "Within one point." : "More than one point apart. Reread this criterion in Marine Standards.") + "</span></p>";
+    });
+    const percent = Math.round((agree / asCriteria.length) * 100);
+    asState[key] = { agree: agree, total: asCriteria.length, percent: percent,
+      detail: asCriteria.map(function (c) { return { c: c, you: ratings[c], expert: expert[c], ok: Math.abs(ratings[c] - expert[c]) <= 1 }; }) };
+    const box = document.getElementById(resultId);
+    box.innerHTML = "<h3>" + label + ": " + agree + " of " + asCriteria.length + " criteria in agreement</h3>" + rows;
+    box.hidden = false;
+    box.focus();
+    status.textContent = "Compared with the expert rating.";
+    status.className = "status ok";
+  }
+
+  document.getElementById("self-submit").addEventListener("click", function () {
+    asCompare("self", asExpertSelf, "self", "self-results", "self-status", "Captain’s Log");
+    if (asState.self) asLockReview("self", this);
+  });
+  document.getElementById("peer-submit").addEventListener("click", function () {
+    asCompare("peer", asExpertPeer, "peer", "peer-results", "peer-status", "Crew Review");
+    if (asState.peer) asLockReview("peer", this);
+  });
+
+  // Log Report: formatted feedback with strengths and areas to improve
+  const asActivityAdvice = {
+    "quiz": { good: "You answered the practice quiz accurately.", fix: "Review the explanation for each missed question, especially the terms and the Arlong Park arc." },
+    "match-feedback": { good: "You identified the literary devices in the sentences.", fix: "Ask what each device does. A simile compares with “like” or “as,” personification gives human qualities, irony reveals a gap between expectation and outcome, and foreshadowing hints at later events." },
+    "sort-feedback": { good: "You separated claims, evidence, and analysis correctly.", fix: "A claim makes the argument, evidence presents details from the text, and analysis explains why those details matter." },
+    "thesis-feedback": { good: "You chose a reason that interprets the text.", fix: "Choose a reason that explains what the text means, rather than a fact about the story." },
+    "close-feedback": { good: "You inferred meaning from small details in the passage.", fix: "Look closely at contrasts and word choices, such as the difference between the daytime work and the night-time drawing." },
+    "peer-score": { good: "You checked the peer feedback items thoroughly.", fix: "Confirm each checklist item against your draft, and make sure your analysis explains why the evidence matters." },
+    "real": { good: "You applied analysis to a text outside the classroom.", fix: "Write three sentences: a claim, a supporting detail, and an explanation of how the detail creates the effect." }
+  };
+  const asCriterionAdvice = {
+    "Claim": "Check that your claim is arguable and names the element of the text that supports it.",
+    "Evidence": "Check that each detail directly supports your claim.",
+    "Analysis": "Check that you explain how and why the evidence supports the claim.",
+    "Clarity": "Check that your sentences are precise and follow a clear order."
+  };
+
+  function asList(items, emptyText) {
+    if (!items.length) return "<p>" + emptyText + "</p>";
+    return "<ul>" + items.map(function (i) { return "<li>" + i + "</li>"; }).join("") + "</ul>";
+  }
+
+  function asRenderReport() {
+    const q = asState.quiz, sf = asState.self, pr = asState.peer;
+    document.getElementById("meter-quiz").value = q ? q.percent : 0;
+    document.getElementById("meter-quiz-text").textContent = q ? q.correct + " of " + q.total + " points (" + q.percent + "%)" : "Not yet taken";
+    document.getElementById("meter-self").value = sf ? sf.percent : 0;
+    document.getElementById("meter-self-text").textContent = sf ? sf.agree + " of " + sf.total + " criteria (" + sf.percent + "%)" : "Not yet taken";
+    document.getElementById("meter-peer").value = pr ? pr.percent : 0;
+    document.getElementById("meter-peer-text").textContent = pr ? pr.agree + " of " + pr.total + " criteria (" + pr.percent + "%)" : "Not yet taken";
+
+    let html = "";
+    const focus = [];
+
+    // Score for each learning activity, read directly from the activities
+    html += "<h3>Activity Scores</h3><ul>";
+    scorecardItems.forEach(function (item) {
+      const r = activityScores[item.key];
+      html += "<li><strong>" + item.label + ":</strong> " + (r ? r.correct + " out of " + item.max : "not yet completed") + "</li>";
+    });
+    html += "</ul>";
+
+    // Bounty Board
+    html += "<h3>Bounty Board: Activity Scorecard</h3>";
+    if (!q) {
+      html += "<p>Not yet submitted. Submit the Bounty Board to see your results for each learning activity.</p>";
+    } else {
+      const strengths = [], improve = [];
+      scorecardItems.forEach(function (item) {
+        const r = activityScores[item.key];
+        const advice = asActivityAdvice[item.key];
+        if (!r) {
+          improve.push("<strong>" + item.label + ":</strong> not yet completed. Complete this activity so that it can be scored.");
+          focus.push(item.label);
+        } else if (r.correct === item.max) {
+          strengths.push("<strong>" + item.label + ":</strong> " + advice.good);
+        } else {
+          improve.push("<strong>" + item.label + ":</strong> " + item.max + " points possible, " + r.correct + " earned. " + advice.fix);
+          focus.push(item.label);
+        }
+      });
+      html += "<p>Score: " + q.correct + " of " + q.total + " points (" + q.percent + "%).</p>";
+      html += "<h4>What you did well</h4>" + asList(strengths, "No fully completed activities yet.");
+      html += "<h4>What needs improvement</h4>" + asList(improve, "No improvements needed. Keep practicing with new texts.");
+    }
+
+    // Captain's Log and Crew Review
+    [["Captain’s Log: Self-Assessment", sf], ["Crew Review: Peer Review", pr]].forEach(function (pair) {
+      const label = pair[0], r = pair[1];
+      html += "<h3>" + label + "</h3>";
+      if (!r) {
+        html += "<p>Not yet submitted. Rate the paragraph and compare your ratings to see your results.</p>";
+        return;
+      }
+      const strengths = [], improve = [];
+      r.detail.forEach(function (d) {
+        if (d.ok) {
+          strengths.push("<strong>" + d.c + ":</strong> your rating matched the expert rating (" + asLevels[d.expert] + ").");
+        } else {
+          const direction = d.you > d.expert ? "higher" : "lower";
+          improve.push("<strong>" + d.c + ":</strong> your rating (" + asLevels[d.you] + ") was " + direction + " than the expert rating (" + asLevels[d.expert] + "). " + asCriterionAdvice[d.c]);
+          focus.push(label + ", " + d.c);
+        }
+      });
+      html += "<p>Agreement: " + r.agree + " of " + r.total + " criteria (" + r.percent + "%).</p>";
+      html += "<h4>What you did well</h4>" + asList(strengths, "None of the criteria matched the expert rating yet.");
+      html += "<h4>What needs improvement</h4>" + asList(improve, "Your ratings matched the expert on every criterion.");
+    });
+
+    // Written responses for manual grading
+    const draftText = document.getElementById("draft").value.trim();
+    const realText = document.getElementById("real").value.trim();
+    const peerDone = Array.from(document.querySelectorAll(".peer-item")).filter(function (i) { return i.checked; }).length;
+    html += "<h3>Written Responses for Manual Grading</h3>";
+    html += "<h4>Activity 6: Discuss and Give Feedback</h4>";
+    html += "<p>Peer feedback checklist: " + peerDone + " of 3 items confirmed.</p>";
+    html += draftText ? "<div class=\"written\">" + asEscape(draftText) + "</div>" : "<p>No response written.</p>";
+    html += "<h4>Activity 7: Apply It to Something You Read</h4>";
+    html += realText ? "<div class=\"written\">" + asEscape(realText) + "</div>" : "<p>No response written.</p>";
+
+    // Next steps
+    html += "<h3>Next Steps</h3>";
+    if (!q && !sf && !pr) {
+      html += "<p>No assessments yet. Begin with the Bounty Board.</p>";
+    } else if (focus.length) {
+      html += "<p>Focus first on: " + focus.slice(0, 3).join("; ") + ".</p>";
+    } else {
+      html += "<p>Excellent work across all tools. Apply these standards to a new literary text.</p>";
+    }
+
+    document.getElementById("report-output").innerHTML = html;
+  }
+
+  document.getElementById("refresh-btn").addEventListener("click", asRenderReport);
+  document.getElementById("print-btn").addEventListener("click", function () {
+    asSelectTab(document.getElementById("tab-report"));
+    asRenderReport();
+    window.print();
+  });
+
+  // =====================================================
+  // Final Test: test questions (Part 1)
+  // =====================================================
+  const finalQuestions = [
+    { topic: "Thesis", text: "Which statement is the strongest thesis for an analysis of the Arlong Park arc?",
+      options: ["The Arlong Park arc contains a fight between Luffy and Arlong.", "Oda uses Nami’s forced map-making to argue that freedom depends on control over one’s own knowledge.", "Nami is the navigator of the Straw Hat Pirates.", "Cocoyashi Village has a harbor."], answer: 1,
+      why: "This thesis is arguable and names the technique that supports the claim. The other options are facts or summaries.",
+      tip: "A thesis makes an arguable claim and names the technique that supports it." },
+    { topic: "Evidence", text: "Which detail is the best evidence that fear, rather than consent, sustains Arlong’s control?",
+      options: ["The village has a harbor.", "The villagers pay Arlong and hesitate to resist his crew.", "Nami draws maps in her spare time.", "The sea is calm in the morning."], answer: 1,
+      why: "The payments and hesitation show that the villagers submit out of fear. The other options do not relate to the claim.",
+      tip: "Evidence must directly support the claim it is used for." },
+    { topic: "Analysis", text: "Which sentence is analysis rather than evidence?",
+      options: ["Arlong compels Nami to draw maps for his crew.", "The villagers lowered their heads and said nothing.", "This arrangement shows that Arlong’s control extends even to Nami’s knowledge.", "Nami’s map of the world is a large sheet of paper."], answer: 2,
+      why: "Analysis explains what evidence means. The other sentences report details from the text.",
+      tip: "After each piece of evidence, explain how it supports your claim." },
+    { topic: "Literary devices", text: "“Arlong boasted that no one could challenge his rule, never suspecting that a young pirate was already approaching the harbor.” Which device does this sentence use most clearly?",
+      options: ["Simile", "Personification", "Situational irony", "Foreshadowing"], answer: 2,
+      why: "The outcome contradicts Arlong’s confidence, which is situational irony.",
+      tip: "Irony involves a gap between expectation and reality." },
+    { topic: "Counterarguments", text: "A reader argues that Luffy’s victory alone resolves the village’s problem. What is the strongest response?",
+      options: ["Luffy is the strongest character in the series.", "Ignore the objection, because the arc is about Luffy.", "Acknowledge that Luffy frees the village, but argue that lasting freedom depends on the villagers’ own courage.", "Luffy’s victory is a plot summary, so it cannot be discussed."], answer: 2,
+      why: "A strong response concedes what is valid in the objection and then defends the claim with evidence.",
+      tip: "Address the strongest opposing view, then explain why your claim still holds." }
+  ];
+
+  const examState = { score: 0 };
+  const examContainer = document.getElementById("exam4-questions");
+  finalQuestions.forEach(function (q, i) {
+    const card = document.createElement("div");
+    card.className = "exam-q";
+    const fs = document.createElement("fieldset");
+    const legend = document.createElement("legend");
+    legend.textContent = (i + 1) + ". " + q.text;
+    fs.appendChild(legend);
+    q.options.forEach(function (opt, j) {
+      const label = document.createElement("label");
+      label.className = "choice";
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = "e4-q" + i;
+      input.value = String(j);
+      input.addEventListener("change", function () { examAnswer(i, j); });
+      const span = document.createElement("span");
+      span.textContent = String.fromCharCode(65 + j) + ". " + opt;
+      label.appendChild(input);
+      label.appendChild(span);
+      fs.appendChild(label);
+    });
+    const instant = document.createElement("p");
+    instant.className = "instant";
+    instant.id = "e4-instant-" + i;
+    instant.setAttribute("aria-live", "polite");
+    fs.appendChild(instant);
+    card.appendChild(fs);
+    examContainer.appendChild(card);
+  });
+
+  function examAnswer(i, chosen) {
+    const q = finalQuestions[i];
+    const box = document.getElementById("e4-instant-" + i);
+    const ok = chosen === q.answer;
+    box.textContent = (ok ? "Correct. " : "Incorrect. The answer is " + String.fromCharCode(65 + q.answer) + ". ") + q.why;
+    box.className = "instant " + (ok ? "correct" : "incorrect");
+    document.querySelectorAll('input[name="e4-q' + i + '"]').forEach(function (r) { r.disabled = true; });
+  }
+
+  function bandFor(score) {
+    if (score === 5) return "Mastery";
+    if (score === 4) return "Strong";
+    if (score === 3) return "Developing";
+    return "Needs Review";
+  }
+
+  function testBandMessage(band) {
+    if (band === "Mastery") return "You show mastery of literary analysis.";
+    if (band === "Strong") return "You show strong command of literary analysis, with a few gaps to close.";
+    if (band === "Developing") return "You are building a solid foundation. Focus on the topics listed below.";
+    return "Review the explanations below, then take the test again.";
+  }
+
+  document.getElementById("exam4-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const status = document.getElementById("exam4-status");
+    const unanswered = [];
+    finalQuestions.forEach(function (_, i) {
+      if (!document.querySelector('input[name="e4-q' + i + '"]:checked')) unanswered.push(i + 1);
+    });
+    if (unanswered.length) {
+      status.textContent = "Please answer question" + (unanswered.length > 1 ? "s " : " ") + unanswered.join(", ") + " before submitting.";
+      status.className = "status warn";
+      return;
+    }
+    let score = 0;
+    const strengths = [];
+    const gaps = [];
+    const questionReports = finalQuestions.map(function (q, i) {
+      const chosen = parseInt(document.querySelector('input[name="e4-q' + i + '"]:checked').value, 10);
+      const correct = chosen === q.answer;
+      if (correct) { score++; strengths.push(q.topic); } else { gaps.push(q.topic); }
+      return "<div class=\"question-report\">" +
+        "<h4>Question " + (i + 1) + ": " + asEscape(q.topic) + " (" + (correct ? "correct" : "needs review") + ")</h4>" +
+        "<p><strong>Your answer:</strong> " + asEscape(q.options[chosen]) + "</p>" +
+        (correct ? "" : "<p><strong>Correct answer:</strong> " + asEscape(q.options[q.answer]) + "</p>") +
+        "<p><strong>Why:</strong> " + asEscape(q.why) + "</p>" +
+        "<p><strong>Next step:</strong> " + asEscape(correct ? "Keep applying this skill to new passages." : q.tip) + "</p>" +
+        "</div>";
+    }).join("");
+    examState.score = score;
+    const band = bandFor(score);
+    const strengthList = strengths.length
+      ? "<ul>" + strengths.map(function (t) { return "<li>" + asEscape(t) + "</li>"; }).join("") + "</ul>"
+      : "<p>No topics were answered correctly yet.</p>";
+    const gapList = gaps.length
+      ? "<ul>" + gaps.map(function (t) { return "<li>" + asEscape(t) + ": review the explanation for this question below.</li>"; }).join("") + "</ul>"
+      : "<p>No topics need review. Excellent work.</p>";
+    const box = document.getElementById("exam4-results");
+    box.innerHTML = "<p class=\"band\">Result: " + band + "</p>" +
+      "<p>Score: " + score + " of " + finalQuestions.length + ". " + testBandMessage(band) + "</p>" +
+      "<h4>What you did well</h4>" + strengthList +
+      "<h4>What needs improvement</h4>" + gapList +
+      "<h4>Question-by-question feedback</h4>" + questionReports;
+    box.hidden = false;
+    const rayleighPanel = document.getElementById("rayleigh-panel");
+    rayleighPanel.hidden = score !== 5;
+    if (box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "start" });
+    box.focus();
+    status.textContent = score === 5
+      ? "Test submitted. Silvers Rayleigh has a message for you. Your detailed results appear below."
+      : "Test submitted. Your detailed results appear below.";
+    status.className = "status ok";
+    document.getElementById("exam4-submit").disabled = true;
+    document.getElementById("exam4-retake").hidden = false;
+    document.getElementById("feedback-form").hidden = false;
+    if (score >= 4) unlockWorld();
+  });
+
+  document.getElementById("exam4-retake").addEventListener("click", function () {
+    finalQuestions.forEach(function (_, i) {
+      const box = document.getElementById("e4-instant-" + i);
+      box.textContent = "";
+      box.className = "instant";
+      document.querySelectorAll('input[name="e4-q' + i + '"]').forEach(function (r) {
+        r.checked = false;
+        r.disabled = false;
+      });
+    });
+    document.getElementById("exam4-results").hidden = true;
+    document.getElementById("rayleigh-panel").hidden = true;
+    document.getElementById("exam4-status").textContent = "";
+    document.getElementById("exam4-submit").disabled = false;
+    this.hidden = true;
+  });
+
+  // =====================================================
+  // Shared game helpers and sound
+  // =====================================================
+  let soundOn = true;
+  let audioCtx = null;
+  function tone(freq, dur, type) {
+    if (!soundOn) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.value = freq;
+      gain.gain.value = 0.06;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (err) { /* sound is optional */ }
+  }
+  document.getElementById("sound-toggle").addEventListener("click", function () {
+    soundOn = !soundOn;
+    this.textContent = "Sound: " + (soundOn ? "on" : "off");
+    this.setAttribute("aria-pressed", String(soundOn));
+  });
+
+  function shuffleList(list) {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = list[i]; list[i] = list[j]; list[j] = t;
+    }
+    return list;
+  }
+
+  const gameTabs = Array.from(document.querySelectorAll('[role="tab"][data-game]'));
+  function showGame(id) {
+    if (typeof stopEvidenceRun === "function") stopEvidenceRun();
+    if (typeof stopBombArena === "function") stopBombArena();
+    gameTabs.forEach(function (t) {
+      const on = t.dataset.game === id;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById("game-" + t.dataset.game).hidden = !on;
+    });
+  }
+  gameTabs.forEach(function (t, idx) {
+    t.addEventListener("click", function () { showGame(t.dataset.game); t.focus(); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const next = e.key === "ArrowRight" ? (idx + 1) % gameTabs.length : (idx - 1 + gameTabs.length) % gameTabs.length;
+        gameTabs[next].click();
+      }
+    });
+  });
+
+  function unlockWorld() {
+    document.getElementById("world-locked").hidden = true;
+    document.getElementById("world-unlocked").hidden = false;
+  }
+
+  // =====================================================
+  // Bonus: Evidence Run (side-scrolling game)
+  // =====================================================
+  const RUN_W = 800, RUN_H = 360, GROUND_Y = 300, RUN_LENGTH = 180;
+  const PLAYER = { x: 110, w: 40, h: 48 };
+  const runCanvas = document.getElementById("run-canvas");
+  const runCtx = runCanvas.getContext("2d");
+  const runImg = new Image();
+  runImg.src = "images/luffy.png";
+  const runEvidenceText = [
+    "Arlong makes Nami draw maps.",
+    "The villagers pay Arlong.",
+    "Nami hides a private map.",
+    "The villagers hesitate to resist.",
+    "Luffy arrives at Cocoyashi Village."
+  ];
+  const runAnalysisText = [
+    "So fear, not consent, sustains Arlong’s rule.",
+    "So Nami’s skill becomes a tool of control.",
+    "So her map of the world claims her freedom.",
+    "So freedom depends on control over knowledge."
+  ];
+  const runSummaryText = [
+    "Plot summary: Luffy beats Arlong.",
+    "Plot summary: Nami is a navigator.",
+    "Plot summary: the villagers are scared."
+  ];
+
+  let run = null;
+  let runFrame = 0;
+
+  function runRandom(list) { return list[Math.floor(Math.random() * list.length)]; }
+
+  function newRun() {
+    return {
+      running: false, lastTs: 0, dist: 0, timeLeft: RUN_LENGTH,
+      lives: 3, score: 0, evidence: 0, analysis: 0, summaries: 0,
+      invuln: 0, nextSpawnX: 600, objects: [], platforms: [], popups: [], effects: [],
+      player: { y: GROUND_Y - PLAYER.h, vy: 0, onGround: true },
+      uiTick: 0
+    };
+  }
+
+  function runJump() {
+    if (!run || !run.running) return;
+    if (run.player.onGround) {
+      run.player.vy = -11.5;
+      run.player.onGround = false;
+      tone(440, 0.08, "square");
+    }
+  }
+
+  function spawnRunItems() {
+    while (run.nextSpawnX < run.dist + RUN_W + 120) {
+      const x = run.nextSpawnX;
+      const roll = Math.random();
+      if (roll < 0.3) {
+        run.platforms.push({ x: x, y: GROUND_Y - 90, w: 130 });
+      } else if (roll < 0.62) {
+        run.objects.push({ type: "evidence", x: x, y: GROUND_Y - (70 + Math.random() * 40), text: runRandom(runEvidenceText), taken: false });
+      } else if (roll < 0.8) {
+        run.objects.push({ type: "analysis", x: x, y: GROUND_Y - (70 + Math.random() * 40), text: runRandom(runAnalysisText), taken: false });
+      } else {
+        run.objects.push({ type: "summary", x: x, y: GROUND_Y - 34, text: runRandom(runSummaryText), taken: false });
+      }
+      run.nextSpawnX += 150 + Math.random() * 110;
+    }
+    run.objects = run.objects.filter(function (o) { return !o.taken && !o.missed && o.x - run.dist + 300 > -60; });
+    run.platforms = run.platforms.filter(function (p) { return p.x + p.w - run.dist + 300 > -40; });
+    run.popups = run.popups.filter(function (p) { return p.life > 0; });
+  }
+
+  function popup(text, color) {
+    run.popups.push({ text: text, color: color, life: 1.6 });
+  }
+
+  function addEffect(x, y, kind, text, color) {
+    run.effects.push({ x: x, y: y, kind: kind, text: text || "", color: color, t: 0.6, max: 0.6 });
+  }
+
+  function updateRun(dt) {
+    const f = dt * 60;
+    run.timeLeft -= dt;
+    if (run.timeLeft <= 0) { run.timeLeft = 0; endRun("time"); return; }
+    const speed = 220 + (RUN_LENGTH - run.timeLeft) * 0.6;
+    run.dist += speed * dt;
+    spawnRunItems();
+
+    // Player physics
+    const p = run.player;
+    p.vy += 0.55 * f;
+    p.y += p.vy * f;
+    p.onGround = false;
+    const feetBefore = p.y + PLAYER.h - p.vy * f;
+    if (p.vy >= 0) {
+      for (const pl of run.platforms) {
+        const left = pl.x - run.dist + 300;
+        const overlap = PLAYER.x + PLAYER.w > left && PLAYER.x < left + pl.w;
+        if (overlap && feetBefore <= pl.y + 1 && p.y + PLAYER.h >= pl.y) {
+          p.y = pl.y - PLAYER.h;
+          p.vy = 0;
+          p.onGround = true;
+        }
+      }
+    }
+    if (p.y + PLAYER.h >= GROUND_Y) {
+      p.y = GROUND_Y - PLAYER.h;
+      p.vy = 0;
+      p.onGround = true;
+    }
+
+    // Collisions with objects
+    run.invuln -= dt;
+    for (const o of run.objects) {
+      if (o.taken || o.missed) continue;
+      const sx = o.x - run.dist + 300;
+      const size = 34;
+      if (sx + size < PLAYER.x) {
+        o.missed = true;
+        if (o.type === "summary") addEffect(sx + 17, o.y + 17, "dodged", "Dodged", "#2d6a4f");
+        else addEffect(sx + 17, o.y + 17, "missed", "Missed", "#6b6b6b");
+        continue;
+      }
+      const hit = PLAYER.x < sx + size && PLAYER.x + PLAYER.w > sx && p.y < o.y + size && p.y + PLAYER.h > o.y;
+      if (!hit) continue;
+      o.taken = true;
+      if (o.type === "evidence") {
+        run.score += 10; run.evidence++;
+        addEffect(sx + 17, o.y + 17, "burst", "+10", "#2d6a4f");
+        popup("+10 Evidence: " + o.text, "#2d6a4f");
+        tone(660, 0.12, "triangle");
+      } else if (o.type === "analysis") {
+        run.score += 25; run.analysis++;
+        addEffect(sx + 17, o.y + 17, "burst", "+25", "#b8860b");
+        popup("+25 Analysis: " + o.text, "#b8860b");
+        tone(880, 0.15, "triangle");
+      } else if (run.invuln <= 0) {
+        run.lives--; run.summaries++;
+        run.invuln = 1.5;
+        addEffect(PLAYER.x + 20, p.y, "hurt", "-1 life", "#b3202a");
+        popup("Plot summary! Describe less, argue more.", "#b3202a");
+        tone(160, 0.3, "sawtooth");
+        if (run.lives <= 0) { endRun("lives"); return; }
+      }
+    }
+    run.effects.forEach(function (e) { e.t -= dt; });
+    run.effects = run.effects.filter(function (e) { return e.t > 0; });
+    run.popups.forEach(function (pp) { pp.life -= dt; });
+    updateRunUI();
+  }
+
+  function updateRunUI() {
+    const secs = Math.ceil(run.timeLeft);
+    const mm = Math.floor(secs / 60), ss = String(secs % 60).padStart(2, "0");
+    document.getElementById("run-time").textContent = "Time " + mm + ":" + ss;
+    document.getElementById("run-score").textContent = "Score " + run.score;
+    document.getElementById("run-lives").textContent = "Lives: " + run.lives;
+  }
+
+  function drawRun() {
+    const ctx = runCtx;
+    // Sky and sea
+    const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+    sky.addColorStop(0, "#7fd0ec");
+    sky.addColorStop(1, "#d7f3ff");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, RUN_W, RUN_H);
+    ctx.fillStyle = "rgba(31,86,115,0.25)";
+    for (let i = 0; i < 4; i++) {
+      ctx.beginPath();
+      for (let x = 0; x <= RUN_W; x += 20) {
+        const y = 230 + i * 18 + Math.sin((x + run.dist * (0.3 + i * 0.1)) / 40) * 6;
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.lineTo(RUN_W, RUN_H); ctx.lineTo(0, RUN_H); ctx.closePath(); ctx.fill();
+    }
+    // Ground
+    ctx.fillStyle = "#c9a46a";
+    ctx.fillRect(0, GROUND_Y, RUN_W, RUN_H - GROUND_Y);
+    ctx.fillStyle = "#8a6a3a";
+    ctx.fillRect(0, GROUND_Y, RUN_W, 6);
+    // Platforms
+    run.platforms.forEach(function (pl) {
+      const sx = pl.x - run.dist + 300;
+      ctx.fillStyle = "#8a6a3a";
+      ctx.fillRect(sx, pl.y, pl.w, 14);
+      ctx.fillStyle = "#c9a46a";
+      ctx.fillRect(sx, pl.y, pl.w, 4);
+    });
+    // Objects
+    run.objects.forEach(function (o) {
+      if (o.taken || o.missed) return;
+      const sx = o.x - run.dist + 300;
+      ctx.font = "bold 18px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      if (o.type === "evidence") {
+        ctx.fillStyle = "#2d6a4f"; ctx.fillRect(sx, o.y, 34, 34);
+        ctx.fillStyle = "#fff"; ctx.fillText("E", sx + 17, o.y + 17);
+      } else if (o.type === "analysis") {
+        ctx.beginPath(); ctx.arc(sx + 17, o.y + 17, 17, 0, Math.PI * 2);
+        ctx.fillStyle = "#f0b429"; ctx.fill();
+        ctx.fillStyle = "#1c1a17"; ctx.fillText("A", sx + 17, o.y + 17);
+      } else {
+        ctx.fillStyle = "#6b6b6b"; ctx.fillRect(sx, o.y, 34, 34);
+        ctx.fillStyle = "#fff"; ctx.fillText("S", sx + 17, o.y + 17);
+      }
+    });
+    // Effects for collected, missed, and dodged items
+    run.effects.forEach(function (e) {
+      const life = e.t / e.max;
+      ctx.globalAlpha = life;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      if (e.kind === "burst") {
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, 14 + (1 - life) * 26, 0, Math.PI * 2);
+        ctx.strokeStyle = e.color;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.fillStyle = e.color;
+        ctx.font = "bold 16px Georgia, serif";
+        ctx.fillText(e.text, e.x, e.y - 30 - (1 - life) * 20);
+      } else if (e.kind === "missed" || e.kind === "dodged") {
+        ctx.fillStyle = e.color;
+        ctx.font = "bold 14px Georgia, serif";
+        ctx.fillText(e.text, e.x, e.y - (1 - life) * 24);
+      } else if (e.kind === "hurt") {
+        ctx.fillStyle = e.color;
+        ctx.font = "bold 16px Georgia, serif";
+        ctx.fillText(e.text, e.x, e.y - 20 - (1 - life) * 20);
+      }
+      ctx.globalAlpha = 1;
+    });
+    // Player (Luffy)
+    const blink = run.invuln > 0 && Math.floor(run.invuln * 10) % 2 === 0;
+    if (!blink) {
+      if (runImg.complete && runImg.naturalWidth > 0) {
+        ctx.drawImage(runImg, PLAYER.x - 6, run.player.y - 8, 56, 56);
+      } else {
+        ctx.fillStyle = "#b3202a";
+        ctx.beginPath(); ctx.arc(PLAYER.x + 20, run.player.y + 24, 22, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    // Popups
+    ctx.textAlign = "left";
+    ctx.font = "bold 14px Georgia, serif";
+    run.popups.forEach(function (pp, i) {
+      ctx.globalAlpha = Math.max(0, Math.min(1, pp.life));
+      ctx.fillStyle = pp.color;
+      ctx.fillText(pp.text, 16, 90 + i * 20);
+      ctx.globalAlpha = 1;
+    });
+    // HUD on canvas
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#0d2b45";
+    ctx.font = "bold 16px Georgia, serif";
+    const secs = Math.ceil(run.timeLeft);
+    ctx.fillText("Time " + Math.floor(secs / 60) + ":" + String(secs % 60).padStart(2, "0") + "   Score " + run.score + "   Lives " + run.lives, RUN_W - 12, 24);
+  }
+
+  function drawEndFrame(ctx, canvas, title, lines) {
+    const big = canvas.width >= 500;
+    ctx.fillStyle = "rgba(13,43,69,0.78)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#f0b429";
+    ctx.font = "bold " + (big ? 46 : 30) + "px Georgia, serif";
+    ctx.fillText(title, canvas.width / 2, canvas.height * 0.3);
+    ctx.fillStyle = "#f7ecd6";
+    ctx.font = "bold " + (big ? 18 : 15) + "px Georgia, serif";
+    lines.forEach(function (line, i) {
+      ctx.fillText(line, canvas.width / 2, canvas.height * 0.52 + i * (big ? 30 : 24));
+    });
+  }
+
+  function drawRunEndFrame(title) {
+    drawEndFrame(runCtx, runCanvas, title, [
+      "Score " + run.score,
+      "Evidence " + run.evidence + "    Analysis " + run.analysis + "    Summaries hit " + run.summaries,
+      "Select Run again below to play another round"
+    ]);
+  }
+
+  function runLoop(ts) {
+    if (!run || !run.running) return;
+    const dt = Math.min(0.05, (ts - run.lastTs) / 1000);
+    run.lastTs = ts;
+    updateRun(dt);
+    if (run && run.running) drawRun();
+    runFrame = requestAnimationFrame(runLoop);
+  }
+
+  function startRun() {
+    cancelAnimationFrame(runFrame);
+    run = newRun();
+    run.running = true;
+    document.getElementById("run-area").hidden = false;
+    document.getElementById("run-results").hidden = true;
+    document.getElementById("run-jump").hidden = false;
+    document.getElementById("run-start").textContent = "Restart the run";
+    document.getElementById("run-live").textContent = "The run has started.";
+    run.lastTs = performance.now();
+    updateRunUI();
+    runFrame = requestAnimationFrame(runLoop);
+  }
+
+  function endRun(reason) {
+    if (!run) return;
+    run.running = false;
+    cancelAnimationFrame(runFrame);
+    drawRun();
+    drawRunEndFrame(reason === "lives" ? "Game Over" : "Run Complete");
+    const box = document.getElementById("run-results");
+    const why = reason === "lives" ? "Your crew ran out of lives." : "Time is up.";
+    let advice;
+    if (run.analysis + run.evidence === 0) advice = "Try again and aim for the E evidence blocks and A analysis coins.";
+    else if (run.analysis > run.summaries) advice = "You chased analysis more than plot summaries. That is the habit this game builds.";
+    else advice = "Plot summaries pulled you off course. Remember that analysis explains what the evidence means, while a summary only reports events.";
+    box.innerHTML = "<p class=\"band\">Run complete</p><p>" + why + "</p>" +
+      "<p>Score: " + run.score + ". Evidence collected: " + run.evidence + ". Analysis collected: " + run.analysis + ". Plot summaries hit: " + run.summaries + ".</p>" +
+      "<p>" + advice + "</p>" +
+      "<div class=\"btn-row\"><button type=\"button\" class=\"btn-ghost\" id=\"run-again\">Run again</button></div>";
+    box.hidden = false;
+    if (box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "center" });
+    box.focus();
+    document.getElementById("run-again").onclick = startRun;
+    document.getElementById("run-jump").hidden = true;
+    document.getElementById("run-live").textContent = "Run complete. Score " + run.score + ".";
+  }
+
+  function stopEvidenceRun() {
+    if (run && run.running) { run.running = false; cancelAnimationFrame(runFrame); }
+  }
+
+  document.getElementById("run-start").addEventListener("click", startRun);
+  document.getElementById("run-jump").addEventListener("click", runJump);
+  runCanvas.addEventListener("pointerdown", function () { runJump(); });
+  document.addEventListener("keydown", function (e) {
+    if (!run || !run.running) return;
+    if (e.key === " " || e.key === "ArrowUp") { e.preventDefault(); runJump(); }
+  });
+
+  // =====================================================
+  // Thesis Bomb Arena (game)
+  // =====================================================
+  const BOMB_COLS = 11, BOMB_ROWS = 7, BOMB_TILE = 40;
+  const bombCanvas = document.getElementById("bomb-canvas");
+  const bombCtx = bombCanvas.getContext("2d");
+  const bombWeak = [
+    "Arlong has a sawfish-like nose.",
+    "Nami draws maps.",
+    "Luffy beats Arlong.",
+    "The village has a harbor.",
+    "Everyone is happy in the end.",
+    "Luffy has a straw hat.",
+    "The arc takes place in East Blue.",
+    "The story ends with a fight.",
+    "Arlong leads a crew of fishmen."
+  ];
+  const bombStrong = [
+    "Oda uses Nami’s forced map-making to argue that freedom depends on control over one’s own knowledge.",
+    "The villagers’ silence suggests that fear, rather than consent, sustains Arlong’s rule.",
+    "Although Luffy wins the fight, the arc suggests that the villagers’ freedom depends on their own courage."
+  ];
+  let bomb = null;
+  let bombFrame = 0;
+
+  function newBomb() {
+    const grid = [];
+    for (let r = 0; r < BOMB_ROWS; r++) {
+      grid.push([]);
+      for (let c = 0; c < BOMB_COLS; c++) {
+        if (r === 0 || c === 0 || r === BOMB_ROWS - 1 || c === BOMB_COLS - 1 || (r % 2 === 0 && c % 2 === 0)) grid[r][c] = "W";
+        else if (r <= 2 && c <= 2) grid[r][c] = ".";
+        else grid[r][c] = Math.random() < 0.7 ? "B" : ".";
+      }
+    }
+    const breakables = [];
+    for (let r = 0; r < BOMB_ROWS; r++) for (let c = 0; c < BOMB_COLS; c++) if (grid[r][c] === "B") breakables.push([c, r]);
+    shuffleList(breakables);
+    const content = {};
+    breakables.forEach(function (cell, i) {
+      content[cell[0] + "," + cell[1]] = { type: "weak", text: bombWeak[i % bombWeak.length] };
+    });
+    bombStrong.forEach(function (text, i) {
+      const cell = breakables[i + 3];
+      if (cell) content[cell[0] + "," + cell[1]] = { type: "strong", text: text };
+    });
+    return {
+      grid: grid, content: content, player: { c: 1, r: 1 }, bombs: [], blasts: [], pickups: {},
+      collected: 0, score: 0, lives: 3, time: 90, invuln: 0, running: false, lastMove: 0, lastTs: 0
+    };
+  }
+
+  function bombUI() {
+    const secs = Math.max(0, Math.ceil(bomb.time));
+    document.getElementById("bomb-time").textContent = "Time " + Math.floor(secs / 60) + ":" + String(secs % 60).padStart(2, "0");
+    document.getElementById("bomb-collected").textContent = "Strong theses " + bomb.collected + " of 3";
+    document.getElementById("bomb-score").textContent = "Score " + bomb.score;
+    document.getElementById("bomb-lives").textContent = "Lives: " + bomb.lives;
+  }
+
+  function placeBomb() {
+    if (!bomb || !bomb.running) return;
+    const p = bomb.player;
+    if (bomb.bombs.some(function (b) { return b.c === p.c && b.r === p.r; })) return;
+    if (bomb.bombs.length >= 2) return;
+    bomb.bombs.push({ c: p.c, r: p.r, t: 2 });
+    tone(330, 0.06, "square");
+  }
+
+  function explodeBomb(b) {
+    const cells = [[b.c, b.r]];
+    [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+      for (let k = 1; k <= 2; k++) {
+        const c = b.c + d[0] * k, r = b.r + d[1] * k;
+        if (r < 0 || c < 0 || r >= BOMB_ROWS || c >= BOMB_COLS) break;
+        if (bomb.grid[r][c] === "W") break;
+        cells.push([c, r]);
+        if (bomb.grid[r][c] === "B") break;
+      }
+    });
+    cells.forEach(function (cell) {
+      const c = cell[0], r = cell[1];
+      if (bomb.grid[r][c] === "B") {
+        bomb.grid[r][c] = ".";
+        const item = bomb.content[c + "," + r];
+        if (item && item.type === "strong") {
+          bomb.pickups[c + "," + r] = item.text;
+          bomb.note = "A strong thesis is revealed. Walk onto it to collect it.";
+        } else if (item) {
+          bomb.score += 5;
+          bomb.note = "Weak statement cleared: “" + item.text + "” only reports. It does not argue.";
+        }
+      }
+    });
+    bomb.blasts.push({ cells: cells, t: 0.35 });
+    tone(110, 0.25, "sawtooth");
+    const p = bomb.player;
+    if (cells.some(function (cell) { return cell[0] === p.c && cell[1] === p.r; }) && bomb.invuln <= 0) {
+      bomb.lives--;
+      bomb.invuln = 1.2;
+      bomb.note = "Caught in the blast. Stay clear of your own bombs.";
+      if (bomb.lives <= 0) endBombArena(false);
+    }
+  }
+
+  function moveBomb(dc, dr) {
+    if (!bomb || !bomb.running) return;
+    const now = performance.now();
+    if (now - bomb.lastMove < 110) return;
+    bomb.lastMove = now;
+    const c = bomb.player.c + dc, r = bomb.player.r + dr;
+    if (r < 0 || c < 0 || r >= BOMB_ROWS || c >= BOMB_COLS) return;
+    if (bomb.grid[r][c] === "W" || bomb.grid[r][c] === "B") return;
+    if (bomb.bombs.some(function (b) { return b.c === c && b.r === r; })) return;
+    bomb.player = { c: c, r: r };
+    const key = c + "," + r;
+    if (bomb.pickups[key]) {
+      const text = bomb.pickups[key];
+      delete bomb.pickups[key];
+      bomb.collected++;
+      bomb.score += 50;
+      bomb.note = "Strong thesis collected: " + text;
+      tone(784, 0.2, "triangle");
+      if (bomb.collected >= 3) endBombArena(true);
+    }
+  }
+
+  function updateBomb(dt) {
+    bomb.time -= dt;
+    if (bomb.time <= 0) { bomb.time = 0; endBombArena(false); return; }
+    bomb.invuln -= dt;
+    bomb.bombs.forEach(function (b) { b.t -= dt; });
+    const ready = bomb.bombs.filter(function (b) { return b.t <= 0; });
+    bomb.bombs = bomb.bombs.filter(function (b) { return b.t > 0; });
+    ready.forEach(function (b) { if (bomb && bomb.running) explodeBomb(b); });
+    bomb.blasts.forEach(function (x) { x.t -= dt; });
+    bomb.blasts = bomb.blasts.filter(function (x) { return x.t > 0; });
+    bombUI();
+    document.getElementById("bomb-note").textContent = bomb.note || "";
+  }
+
+  function drawBomb() {
+    const ctx = bombCtx, T = BOMB_TILE;
+    ctx.fillStyle = "#5b3a1e";
+    ctx.fillRect(0, 0, bombCanvas.width, bombCanvas.height);
+    for (let r = 0; r < BOMB_ROWS; r++) {
+      for (let c = 0; c < BOMB_COLS; c++) {
+        const x = c * T, y = r * T, g = bomb.grid[r][c];
+        if (g === "W") { ctx.fillStyle = "#3a3a3a"; ctx.fillRect(x, y, T, T); }
+        else if (g === "B") {
+          ctx.fillStyle = "#c9a46a"; ctx.fillRect(x + 2, y + 2, T - 4, T - 4);
+          ctx.fillStyle = "#8a6a3a"; ctx.fillRect(x + 6, y + 6, T - 12, 4);
+          ctx.fillStyle = "#fff"; ctx.font = "bold 16px Georgia, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText("?", x + T / 2, y + T / 2);
+        }
+        if (bomb.pickups[c + "," + r]) {
+          ctx.fillStyle = "#f0b429"; ctx.font = "bold 18px Georgia, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText("T", x + T / 2, y + T / 2);
+        }
+      }
+    }
+    bomb.blasts.forEach(function (x) {
+      ctx.fillStyle = "rgba(240,140,30,0.85)";
+      x.cells.forEach(function (cell) { ctx.fillRect(cell[0] * T + 4, cell[1] * T + 4, T - 8, T - 8); });
+    });
+    bomb.bombs.forEach(function (b) {
+      ctx.beginPath(); ctx.arc(b.c * T + T / 2, b.r * T + T / 2, 13, 0, Math.PI * 2);
+      ctx.fillStyle = "#111"; ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = "bold 12px Georgia, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(Math.ceil(b.t), b.c * T + T / 2, b.r * T + T / 2);
+    });
+    const p = bomb.player;
+    const blink = bomb.invuln > 0 && Math.floor(bomb.invuln * 10) % 2 === 0;
+    if (!blink) {
+      if (runImg.complete && runImg.naturalWidth > 0) ctx.drawImage(runImg, p.c * T + 2, p.r * T - 4, T - 4, T - 4);
+      else { ctx.fillStyle = "#b3202a"; ctx.beginPath(); ctx.arc(p.c * T + T / 2, p.r * T + T / 2, 14, 0, Math.PI * 2); ctx.fill(); }
+    }
+  }
+
+  function bombLoop(ts) {
+    if (!bomb || !bomb.running) return;
+    const dt = Math.min(0.05, (ts - bomb.lastTs) / 1000);
+    bomb.lastTs = ts;
+    updateBomb(dt);
+    if (bomb && bomb.running) drawBomb();
+    bombFrame = requestAnimationFrame(bombLoop);
+  }
+
+  function startBombArena() {
+    cancelAnimationFrame(bombFrame);
+    bomb = newBomb();
+    bomb.running = true;
+    bomb.note = "Clear the blocks and collect three strong theses.";
+    document.getElementById("bomb-area").hidden = false;
+    document.getElementById("bomb-results").hidden = true;
+    document.getElementById("bomb-start").textContent = "Restart the arena";
+    bomb.lastTs = performance.now();
+    bombUI();
+    bombFrame = requestAnimationFrame(bombLoop);
+  }
+
+  function endBombArena(won) {
+    if (!bomb || !bomb.running) return;
+    bomb.running = false;
+    cancelAnimationFrame(bombFrame);
+    drawBomb();
+    drawEndFrame(bombCtx, bombCanvas, won ? "Arena Cleared" : "Game Over", [
+      "Score " + bomb.score,
+      "Strong theses collected " + bomb.collected + " of 3",
+      "Select Play again below"
+    ]);
+    const box = document.getElementById("bomb-results");
+    box.innerHTML = "<p class=\"band\">" + (won ? "Arena cleared" : "Arena lost") + "</p>" +
+      "<p>" + (won ? "You collected all three strong theses." : "Time ran out or your crew lost all lives.") + "</p>" +
+      "<p>Score: " + bomb.score + ". Strong theses collected: " + bomb.collected + " of 3.</p>" +
+      "<p>Remember: a strong thesis argues an interpretation and names its evidence. Weak statements only report.</p>" +
+      "<div class=\"btn-row\"><button type=\"button\" class=\"btn-ghost\" id=\"bomb-again\">Play again</button></div>";
+    box.hidden = false;
+    if (box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "center" });
+    box.focus();
+    document.getElementById("bomb-again").onclick = startBombArena;
+    document.getElementById("bomb-note").textContent = won ? "All three strong theses collected." : "The arena is over.";
+    if (won) tone(784, 0.3, "triangle");
+  }
+
+  function stopBombArena() {
+    if (bomb && bomb.running) { bomb.running = false; cancelAnimationFrame(bombFrame); }
+  }
+
+  document.getElementById("bomb-start").addEventListener("click", startBombArena);
+  document.getElementById("bomb-up").addEventListener("click", function () { moveBomb(0, -1); });
+  document.getElementById("bomb-down").addEventListener("click", function () { moveBomb(0, 1); });
+  document.getElementById("bomb-left").addEventListener("click", function () { moveBomb(-1, 0); });
+  document.getElementById("bomb-right").addEventListener("click", function () { moveBomb(1, 0); });
+  document.getElementById("bomb-place").addEventListener("click", placeBomb);
+  document.addEventListener("keydown", function (e) {
+    if (!bomb || !bomb.running) return;
+    const key = e.key.toLowerCase();
+    if (key === "arrowup" || key === "w") { e.preventDefault(); moveBomb(0, -1); }
+    if (key === "arrowdown" || key === "s") { e.preventDefault(); moveBomb(0, 1); }
+    if (key === "arrowleft" || key === "a") { e.preventDefault(); moveBomb(-1, 0); }
+    if (key === "arrowright" || key === "d") { e.preventDefault(); moveBomb(1, 0); }
+    if (e.key === " ") { e.preventDefault(); placeBomb(); }
+  });
+
+  // =====================================================
+  // Grand Line Sea Battle (game)
+  // =====================================================
+  const seaStrongTheses = [
+    "Oda uses Nami’s forced map-making to argue that freedom depends on control over one’s own knowledge.",
+    "The villagers’ silence suggests that fear, rather than consent, sustains Arlong’s rule.",
+    "Although Luffy wins the fight, the arc suggests that the villagers’ freedom depends on their own courage.",
+    "Bellemere’s recurring memories suggest that Nami’s resistance is rooted in loyalty to a lost family, not simply in anger at Arlong."
+  ];
+  const seaWeakStatements = [
+    "Arlong has a sawfish-like nose.", "Nami draws maps.", "Luffy beats Arlong.", "The village has a harbor.",
+    "Everyone is happy in the end.", "Luffy has a straw hat.", "The arc takes place in East Blue.", "The story ends with a fight.",
+    "Arlong leads a crew of fishmen.", "Bellemere is Nami’s adoptive mother.", "Nami works during the day.", "The villagers are quiet."
+  ];
+  let sea = null;
+
+  function startSeaBattle() {
+    const tiles = shuffleList(
+      seaStrongTheses.map(function (t) { return { strong: true, text: t }; })
+        .concat(seaWeakStatements.map(function (t) { return { strong: false, text: t }; }))
+    );
+    sea = { tiles: tiles, hits: 0, shots: 0, misses: 0, done: false };
+    const grid = document.getElementById("sea-grid");
+    grid.innerHTML = "";
+    tiles.forEach(function (tile, i) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "sea-cell";
+      b.id = "sea-cell-" + i;
+      b.textContent = "~";
+      b.setAttribute("aria-label", "Sea tile " + (i + 1) + ", unexplored");
+      b.addEventListener("click", function () { fireAt(i); });
+      grid.appendChild(b);
+    });
+    document.getElementById("sea-area").hidden = false;
+    document.getElementById("sea-results").hidden = true;
+    document.getElementById("sea-note").textContent = "Choose a tile to fire.";
+    seaUI();
+  }
+
+  function seaUI() {
+    document.getElementById("sea-hits").textContent = "Hits " + sea.hits + " of 4";
+    document.getElementById("sea-shots").textContent = "Shots " + sea.shots;
+    document.getElementById("sea-score").textContent = "Score " + Math.max(0, sea.hits * 20 - sea.misses * 5);
+  }
+
+  function fireAt(i) {
+    if (!sea || sea.done) return;
+    const cell = document.getElementById("sea-cell-" + i);
+    if (cell.disabled) return;
+    const tile = sea.tiles[i];
+    sea.shots++;
+    cell.disabled = true;
+    if (tile.strong) {
+      sea.hits++;
+      cell.textContent = "Hit";
+      cell.classList.add("hit");
+      cell.setAttribute("aria-label", "Sea tile " + (i + 1) + ", hit");
+      document.getElementById("sea-note").textContent = "Strong thesis found: " + tile.text + " It argues an interpretation and names its evidence.";
+      tone(784, 0.15, "triangle");
+    } else {
+      sea.misses++;
+      cell.textContent = "Miss";
+      cell.classList.add("miss");
+      cell.setAttribute("aria-label", "Sea tile " + (i + 1) + ", miss");
+      document.getElementById("sea-note").textContent = "Weak statement: “" + tile.text + "” reports a fact without arguing for an interpretation.";
+      tone(180, 0.2, "sawtooth");
+    }
+    seaUI();
+    if (sea.hits === 4) endSeaBattle();
+  }
+
+  function endSeaBattle() {
+    sea.done = true;
+    const score = Math.max(0, sea.hits * 20 - sea.misses * 5);
+    document.getElementById("sea-note").textContent = "Game complete: all four strong theses found in " + sea.shots + " shots.";
+    const box = document.getElementById("sea-results");
+    box.innerHTML = "<p class=\"band\">Fleet sunk</p><p>You found all four strong theses in " + sea.shots + " shots.</p>" +
+      "<p>Score: " + score + ". Misses: " + sea.misses + ".</p>" +
+      "<div class=\"btn-row\"><button type=\"button\" class=\"btn-ghost\" id=\"sea-again\">Battle again</button></div>";
+    box.hidden = false;
+    if (box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "center" });
+    box.focus();
+    document.getElementById("sea-again").onclick = startSeaBattle;
+    tone(523, 0.2, "triangle");
+    setTimeout(function () { tone(784, 0.3, "triangle"); }, 150);
+  }
+
+  document.getElementById("sea-start").addEventListener("click", startSeaBattle);
+
+  // =====================================================
+  // Devil Fruit Match (game)
+  // =====================================================
+  const devilPairs = [
+    { device: "Simile", example: "Nami’s maps were as precise as the stone walls of a fortress.", why: "A simile compares two things using “as” or “like.”" },
+    { device: "Personification", example: "The sea seemed to mock the fishmen’s ambitions.", why: "Personification gives human qualities to nonhuman things." },
+    { device: "Situational irony", example: "Arlong boasted of control while Luffy was already approaching the harbor.", why: "The outcome contradicts Arlong’s confidence." },
+    { device: "Foreshadowing", example: "The villagers lowered their heads, a silence that would not last.", why: "Foreshadowing hints at events that come later." },
+    { device: "Motif", example: "Bellemere’s memories recur throughout the arc.", why: "A motif is a recurring image or pattern that builds meaning." },
+    { device: "Symbolism", example: "Nami’s world map stands for the freedom Arlong tried to take.", why: "A symbol represents a larger idea through a concrete object." }
+  ];
+  let devil = null;
+
+  function startDevilMatch() {
+    const cards = [];
+    devilPairs.forEach(function (pair, i) {
+      cards.push({ pair: i, face: pair.device, kind: "device" });
+      cards.push({ pair: i, face: pair.example, kind: "example" });
+    });
+    shuffleList(cards);
+    devil = { cards: cards, open: [], matched: 0, moves: 0, lock: false };
+    const grid = document.getElementById("devil-grid");
+    grid.innerHTML = "";
+    cards.forEach(function (card, i) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "devil-card back";
+      b.id = "devil-card-" + i;
+      b.textContent = "Fruit";
+      b.setAttribute("aria-label", "Hidden card " + (i + 1));
+      b.addEventListener("click", function () { flipDevil(i); });
+      grid.appendChild(b);
+    });
+    document.getElementById("devil-area").hidden = false;
+    document.getElementById("devil-results").hidden = true;
+    document.getElementById("devil-note").textContent = "Flip two cards to find a matching pair.";
+    devilUI();
+  }
+
+  function devilUI() {
+    document.getElementById("devil-moves").textContent = "Moves " + devil.moves;
+    document.getElementById("devil-matched").textContent = "Matched " + devil.matched + " of 6";
+  }
+
+  function flipDevil(i) {
+    if (!devil || devil.lock) return;
+    const btn = document.getElementById("devil-card-" + i);
+    if (btn.classList.contains("matched") || devil.open.indexOf(i) !== -1) return;
+    const card = devil.cards[i];
+    btn.classList.remove("back");
+    btn.textContent = card.face;
+    btn.setAttribute("aria-label", "Card " + (i + 1) + ": " + card.face);
+    devil.open.push(i);
+    if (devil.open.length < 2) return;
+    devil.moves++;
+    devil.lock = true;
+    const a = devil.open[0], b = devil.open[1];
+    if (devil.cards[a].pair === devil.cards[b].pair && devil.cards[a].kind !== devil.cards[b].kind) {
+      devil.matched++;
+      [a, b].forEach(function (k) {
+        const el = document.getElementById("devil-card-" + k);
+        el.classList.add("matched");
+        el.disabled = true;
+      });
+      document.getElementById("devil-note").textContent = "Match: " + devilPairs[devil.cards[a].pair].device + ". " + devilPairs[devil.cards[a].pair].why;
+      devil.open = [];
+      devil.lock = false;
+      tone(660, 0.15, "triangle");
+      devilUI();
+      if (devil.matched === 6) endDevilMatch();
+    } else {
+      document.getElementById("devil-note").textContent = "Not a match. Look again.";
+      tone(200, 0.15, "square");
+      setTimeout(function () {
+        [a, b].forEach(function (k) {
+          const el = document.getElementById("devil-card-" + k);
+          el.classList.add("back");
+          el.textContent = "Fruit";
+          el.setAttribute("aria-label", "Hidden card " + (k + 1));
+        });
+        devil.open = [];
+        devil.lock = false;
+      }, 900);
+      devilUI();
+    }
+  }
+
+  function endDevilMatch() {
+    document.getElementById("devil-note").textContent = "Game complete: all six devices matched in " + devil.moves + " moves.";
+    const box = document.getElementById("devil-results");
+    box.innerHTML = "<p class=\"band\">All fruits matched</p><p>You matched all six devices in " + devil.moves + " moves.</p>" +
+      "<p>Each device name is paired with the sentence that shows it, which is the connection you will make in your own analysis.</p>" +
+      "<div class=\"btn-row\"><button type=\"button\" class=\"btn-ghost\" id=\"devil-again\">Shuffle again</button></div>";
+    box.hidden = false;
+    if (box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "center" });
+    box.focus();
+    document.getElementById("devil-again").onclick = startDevilMatch;
+    tone(523, 0.2, "triangle");
+    setTimeout(function () { tone(784, 0.3, "triangle"); }, 150);
+  }
+
+  document.getElementById("devil-start").addEventListener("click", startDevilMatch);
+
+  // =====================================================
+  // Feedback form (after Part 1 or Part 2)
+  // =====================================================
+  const feedbackLog = [];
+  document.getElementById("feedback-submit-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const status = document.getElementById("fb-status");
+    const rating = document.querySelector('input[name="stars"]:checked');
+    if (!rating) {
+      status.textContent = "Please choose a rating before submitting.";
+      status.className = "status warn";
+      return;
+    }
+    feedbackLog.push({ rating: parseInt(rating.value, 10), comment: document.getElementById("fb-comment").value.trim() });
+    status.textContent = "Thank you. Your feedback was recorded for this session.";
+    status.className = "status ok";
+    document.getElementById("fb-submit").disabled = true;
+  });
+
+</script>
+
+</body>
+</html>
